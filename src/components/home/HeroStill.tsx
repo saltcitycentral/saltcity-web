@@ -10,7 +10,7 @@ import HeroPhotos from "./HeroPhotos";
  * across the room, and as you scroll the frame draws in from the edges while
  * the copy lifts away.
  */
-export default function HeroStill() {
+export default function HeroStill({ convention = false }: { convention?: boolean }) {
   return (
     <section data-hero data-header-overlay="true" className="relative h-[100svh] max-h-[64rem] min-h-[38rem] bg-white">
       <div className="sc-hero-frame bg-black">
@@ -28,6 +28,24 @@ export default function HeroStill() {
 
         <Container className="relative h-full">
           <div className="sc-hero-copy flex h-full flex-col justify-end pb-10 lg:pb-14">
+            {convention ? (
+              <Link
+                href="/tfc"
+                className="sc-fade group mb-6 inline-flex w-fit max-w-full items-start gap-3 text-xs leading-[1.6] font-bold uppercase tracking-[0.22em] text-white"
+                style={{ ["--i" as string]: 0 }}
+              >
+                <span aria-hidden="true" className="mt-[0.38em] h-[9px] w-[22px] shrink-0 -skew-x-[20deg] bg-[#F7B92F]" />
+                <span>
+                  The Faith Convention · MULTIPLY · 8–13 December
+                  <span
+                    aria-hidden="true"
+                    className="ml-2 inline-block transition-transform duration-500 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+              </Link>
+            ) : null}
             <h1 className="max-w-[16ch] text-[clamp(3rem,9.4vw,8.5rem)] font-black leading-[0.9] tracking-tight text-white">
               <span className="sc-line" style={{ ["--i" as string]: 0 }}>
                 <span>Become</span>
