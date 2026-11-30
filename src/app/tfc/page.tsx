@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   title: "The Faith Convention 2026 — MULTIPLY",
   description:
     "MULTIPLY. The Faith Convention 2026 holds 8–13 December at the Centre of Discipleship, " +
-    "20 Okumagba Avenue, Warri. Mornings 9:00 AM, evenings 4:30 PM. " +
+    "20 Okumagba Avenue, Warri. Opens Tuesday evening; mornings 9:00 AM and evenings 4:30 PM through Saturday. " +
     "SaltCity's Prophetic Family Inheritance sharing meeting.",
   alternates: { canonical: "/tfc" },
   openGraph: {
@@ -191,9 +191,9 @@ export default function FaithConventionPage() {
               </h2>
             </div>
             <p className="max-w-[24rem] leading-[1.45] text-white/60">
-              From Tuesday, 8th December, through Saturday, we will gather for morning sessions at
-              9am and evening sessions at 4:30pm, culminating in a special Thanksgiving Service on
-              Sunday.
+              From Tuesday evening, 8th December, through Saturday, we will gather for morning
+              sessions at 9am and evening sessions at 4:30pm, culminating in a special Thanksgiving
+              Service on Sunday.
             </p>
           </div>
 

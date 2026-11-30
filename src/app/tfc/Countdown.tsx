@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { START_LABEL, TODAY, TODAY_DEFAULT } from "./data";
 
 /**
  * Counts down to the first session, then changes its mind: during the week it
@@ -55,7 +56,8 @@ export default function Countdown({ start, end }: { start: string; end: string }
     return (
       <p className="text-lg font-bold text-white sm:text-xl">
         {now <= endAt
-          ? "Happening now. Sessions today at 9:00 AM and 4:30 PM."
+          ? // Today's date in Warri (WAT is UTC+1), to say what is on.
+            (TODAY[new Date(now + 3600_000).toISOString().slice(0, 10)] ?? TODAY_DEFAULT)
           : "MULTIPLY has ended. The sessions are going up on YouTube."}
       </p>
     );
@@ -81,7 +83,7 @@ export default function Countdown({ start, end }: { start: string; end: string }
           </div>
         ))}
       </div>
-      <span className="text-sm font-bold text-white">Tue 8 Dec, 9:00 AM WAT</span>
+      <span className="text-sm font-bold text-white">{START_LABEL}</span>
     </div>
   );
 }

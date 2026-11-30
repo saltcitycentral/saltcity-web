@@ -3,9 +3,25 @@
  * photos, the six "what to expect" cards, past editions and the FAQs.
  */
 
-/** First session: Tuesday 8 December 2026, 9:00 AM WAT. Last: the Sunday 13th thanksgiving, 9:00 AM. */
-export const START = "2026-12-08T09:00:00+01:00";
+/**
+ * First session: Tuesday 8 December 2026 in the evening (there is no Tuesday
+ * morning session), assumed to be the usual 4:30 PM. Last: the Sunday 13th
+ * thanksgiving at 9:00 AM.
+ */
+export const START = "2026-12-08T16:30:00+01:00";
+export const START_LABEL = "Tue 8 Dec, 4:30 PM WAT";
 export const END = "2026-12-13T14:00:00+01:00";
+
+/** The homepage carries the convention until a week after it closes. */
+export const HOMEPAGE_UNTIL = "2026-12-20T23:59:00+01:00";
+
+/** What's on each day while the convention holds, by date in Warri (WAT). */
+export const TODAY: Record<string, string> = {
+  "2026-12-08": "Happening now. Tonight: The Blessing Of Sons.",
+  "2026-12-12": "Happening now. School Of Ministry at 9:00 AM, Joy Night in the evening.",
+  "2026-12-13": "Happening now. TFC Thanksgiving at 9:00 AM.",
+};
+export const TODAY_DEFAULT = "Happening now. Sessions today at 9:00 AM and 4:30 PM.";
 
 export const VENUE_NAME = "Centre of Discipleship";
 export const VENUE_ADDRESS = "20 Okumagba Avenue, Warri";
@@ -16,8 +32,8 @@ export const MAP_URL =
 export const CALENDAR_URL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=The+Faith+Convention+2026+%E2%80%94+MULTIPLY" +
-  "&dates=20261208T080000Z/20261213T130000Z" +
-  "&details=Tuesday+to+Saturday%3A+mornings+9%3A00+AM+and+evenings+4%3A30+PM.+Sunday%3A+TFC+Thanksgiving+9%3A00+AM." +
+  "&dates=20261208T153000Z/20261213T130000Z" +
+  "&details=Tuesday+evening%3A+The+Blessing+Of+Sons.+Wednesday+to+Saturday%3A+mornings+9%3A00+AM+and+evenings+4%3A30+PM.+Sunday%3A+TFC+Thanksgiving+9%3A00+AM." +
   "&location=Centre+of+Discipleship%2C+20+Okumagba+Avenue%2C+Warri%2C+Delta+State";
 
 /**
@@ -244,11 +260,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What time are the sessions?",
-    a: "From Tuesday 8 to Saturday 12 December, mornings at 9:00 AM and evenings at 4:30 PM. On Sunday there is one session, the TFC Thanksgiving at 9:00 AM.",
+    a: "The convention opens on Tuesday 8 December in the evening with The Blessing Of Sons. From Wednesday to Saturday there are morning sessions at 9:00 AM and evening sessions at 4:30 PM. On Sunday there is one session, the TFC Thanksgiving at 9:00 AM.",
   },
   {
     q: "Is there a morning session on Tuesday?",
-    a: "Yes. Tuesday has two sessions: one at 9:00 AM and another at 4:30 PM.",
+    a: "No. There is no morning session on Tuesday. The convention opens on Tuesday evening with The Blessing Of Sons.",
   },
   {
     q: "Is there an evening session on Sunday?",
