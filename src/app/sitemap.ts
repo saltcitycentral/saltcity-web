@@ -17,7 +17,6 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/media", priority: 0.7, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/tfc", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/allabouttfc", priority: 0.8, changeFrequency: "weekly" },
   { path: "/songs", priority: 0.6, changeFrequency: "monthly" },
   { path: "/worship", priority: 0.6, changeFrequency: "monthly" },
   { path: "/worship/albums", priority: 0.5, changeFrequency: "monthly" },

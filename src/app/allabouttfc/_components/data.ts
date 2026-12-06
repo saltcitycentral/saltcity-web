@@ -23,7 +23,7 @@ export const LINKS = {
   youtube: "https://youtube.com/@saltcitycentral",
   whatsapp: "https://chat.whatsapp.com/BzDAhudAQ3oHblsdtPgwIV?mode=gi_t",
   telegram: "https://t.me/mysaltcity",
-  church: "/",
+  church: "https://www.saltcitycentral.org",
   calendar:
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=The+Faith+Convention+2026+%E2%80%94+MULTIPLY" +

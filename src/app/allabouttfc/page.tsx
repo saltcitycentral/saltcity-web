@@ -11,11 +11,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/allabouttfc" },
+  alternates: { canonical: "https://allabouttfc.com" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: "/allabouttfc",
+    url: "https://allabouttfc.com",
     images: [{ url: "/images/allabouttfc/downloads/tfc-2026-about-flyer.jpg", width: 1200, height: 1500, alt: "The Faith Convention 2026" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/images/allabouttfc/downloads/tfc-2026-about-flyer.jpg"] },
