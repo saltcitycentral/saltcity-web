@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SECTIONS } from "./data";
 import Archive from "./Archive";
+import Cursor from "./Cursor";
 import Nav from "./Nav";
 import Declaration from "./Declaration";
 import Hero from "./Hero";
@@ -85,6 +86,7 @@ export default function Experience() {
   return (
     <div className="slide-shell grain" onWheel={onWheel} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <Nav step={step} onNavigate={go} />
+      <Cursor />
       <main className="slide-track" style={{ transform: `translate3d(-${screen * 100}vw,0,0)` }}>
         <Hero active={screen === 0} />
         <Archive active={screen === 1} activeIndex={step - 1} onSelect={(index) => go(index + 1)} />
