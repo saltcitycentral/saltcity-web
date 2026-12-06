@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Download, Expand, Share2, X } from "lucide-react";
+import { Download, Share2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Design } from "./data";
 
@@ -176,14 +176,10 @@ export function DesignCard({ design, className = "", rounded = "rounded-2xl" }: 
       type="button"
       layoutId={`art-${design.id}`}
       onClick={() => open(design)}
-      data-cursor="View"
       className={`group relative block w-full overflow-hidden ${rounded} shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] ${className}`}
       aria-label={`View ${design.title}`}
     >
       <DesignArt design={design} />
-      <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
-        <Expand size={15} />
-      </span>
     </motion.button>
   );
 }
