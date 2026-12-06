@@ -54,6 +54,8 @@ export type Section = {
   bg: string;
   fg: string;
   accent: string;
+  /** A second colour that drifts through the topic's box. */
+  glow: string;
   designs: Design[];
 };
 
@@ -72,6 +74,7 @@ export const SECTIONS: Section[] = [
     bg: "#c81d0d",
     fg: "#fff4e2",
     accent: "#f7b92f",
+    glow: "#ff7a1a",
     designs: [
       art("about-cover", "What is TFC", "about-cover"),
       art("about-1", "A Word of Faith conference", "about-1"),
@@ -88,6 +91,7 @@ export const SECTIONS: Section[] = [
     bg: "#f7b92f",
     fg: "#1a0a05",
     accent: "#c81d0d",
+    glow: "#ff8a3d",
     designs: [
       art("prepare-cover", "How to prepare", "prepare-cover"),
       art("prepare-1", "Preparation", "prepare-1"),
@@ -105,6 +109,7 @@ export const SECTIONS: Section[] = [
     bg: "#1f3cff",
     fg: "#ffffff",
     accent: "#f7b92f",
+    glow: "#8b5cff",
     designs: [art("connect-online", "Attend TFC online", "connect-online")],
   },
   {
@@ -115,6 +120,7 @@ export const SECTIONS: Section[] = [
     bg: "#e8540f",
     fg: "#fff4e2",
     accent: "#1a0a05",
+    glow: "#ffcf3f",
     designs: [
       art("conf-cover", "TFC confession", "confessions-cover"),
       art("conf-1", "Confession · prayer", "confessions-1"),
@@ -130,6 +136,7 @@ export const SECTIONS: Section[] = [
     bg: "#ff8fc8",
     fg: "#2a0a1e",
     accent: "#1f3cff",
+    glow: "#b98bff",
     designs: [
       art("kids-1", "Children Faith Convention", "children"),
     ],
@@ -142,6 +149,7 @@ export const SECTIONS: Section[] = [
     bg: "#0b6e5f",
     fg: "#f2fff9",
     accent: "#f7b92f",
+    glow: "#34d399",
     designs: [d("schedule-1", "TFC schedule", ["#073f37", "#38c3a0"])],
   },
   {
@@ -152,6 +160,7 @@ export const SECTIONS: Section[] = [
     bg: "#5b2bd6",
     fg: "#f6f1ff",
     accent: "#f7b92f",
+    glow: "#ff5fa2",
     designs: [d("kpi-1", "TFC KPI", ["#2a0f7a", "#ff5fa2"])],
   },
   {
@@ -162,6 +171,7 @@ export const SECTIONS: Section[] = [
     bg: "#00b3c7",
     fg: "#06222a",
     accent: "#fff4e2",
+    glow: "#2f6bff",
     designs: [d("playlist-1", "TFC playlist", ["#ff5fa2", "#5b2bd6"], 1)],
   },
   {
@@ -172,6 +182,7 @@ export const SECTIONS: Section[] = [
     bg: "#fff4e2",
     fg: "#1a0a05",
     accent: "#c81d0d",
+    glow: "#ffc56b",
     designs: [art("partner-1", "Partner with TFC", "prepare-6")],
   },
 ];
