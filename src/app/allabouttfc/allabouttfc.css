@@ -1,33 +1,28 @@
 /* All about TFC (/allabouttfc). Loaded only on this page; the html/body
    rules apply only while the page's .tfc-root is on screen, so nothing here
    reaches the rest of the church site. */
-/* The whole page changes colour as each section takes over the screen. */
+
 html:has(.tfc-root) {
   --bg: #12060a;
   --fg: #fff4e2;
   --accent: #f7b92f;
-}
-
-html:has(.tfc-root) {
   background: var(--bg);
-  transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 html:has(.tfc-root) body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  transition:
-    background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+html:has(.tfc-root) ::selection { background: var(--accent); color: var(--bg); }
+/* Nothing scrolls while the intro is up. */
+html[data-intro] { overflow: hidden; }
 
-html:has(.tfc-root) ::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
+/* Smooth scrolling (Lenis). */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
 
 /* Film grain over everything, very light. */
 .grain::after {
@@ -40,7 +35,6 @@ html:has(.tfc-root) ::selection {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: tfc26-grain 0.9s steps(4) infinite;
 }
-
 @keyframes tfc26-grain {
   0% { transform: translate(0, 0); }
   25% { transform: translate(-3%, 2%); }
@@ -49,177 +43,119 @@ html:has(.tfc-root) ::selection {
   100% { transform: translate(0, 0); }
 }
 
-/* A cover painted before hydration, so the hero never flashes before the intro. */
-.cover {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 190;
-  background: #170504;
+/* A cover painted before hydration, so the page never flashes before the intro. */
+.cover { display: none; position: fixed; inset: 0; z-index: 190; background: #170504; }
+
+.tfc-page { position: relative; min-height: 100vh; background: #12060a; color: #fff4e2; }
+.tfc-eyebrow { display: block; font-size: 11px; font-weight: 900; letter-spacing: .22em; line-height: 1.2; text-transform: uppercase; }
+
+/* ── Opening: the line and the logo, nothing else ─────────────────────── */
+.tfc-hero { position: relative; display: grid; place-items: center; height: 100svh; min-height: 560px; overflow: hidden; background: #170504; }
+.tfc-hero-ripple { position: absolute; inset: 0; }
+.tfc-hero-ripple img { width: 100%; height: 100%; object-fit: cover; animation: tfc26-breathe 18s ease-in-out infinite alternate; }
+.tfc-hero-ripple::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #17050470 0%, #170504a6 62%, #12060a 100%); }
+@keyframes tfc26-breathe { from { transform: scale(1); } to { transform: scale(1.12); } }
+.tfc-hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 0 clamp(20px, 5vw, 80px); text-align: center; will-change: transform, opacity; }
+.tfc-hero h1 { max-width: 15ch; font-size: clamp(2.7rem, 7.6vw, 8rem); font-weight: 900; line-height: .95; letter-spacing: -.055em; }
+.tfc-hero-word { display: inline-block; overflow: hidden; margin: 0 .2em -.12em 0; padding-bottom: .12em; vertical-align: top; }
+.tfc-hero-word:last-child { margin-right: 0; }
+.tfc-hero-word > span { display: inline-block; will-change: transform; }
+.tfc-hero-word:nth-child(n+7) { color: #f7b92f; }
+.tfc-hero-logo { width: clamp(140px, 19vw, 270px); margin-top: clamp(30px, 6vh, 64px); filter: drop-shadow(0 18px 40px #000a); }
+
+/* ── The topics: one coloured box each ────────────────────────────────── */
+.tfc-topics { position: relative; z-index: 1; max-width: 1560px; margin: 0 auto; padding: clamp(28px, 6vh, 72px) clamp(12px, 2.4vw, 36px) clamp(12px, 2.4vw, 36px); }
+.tfc-topics ul { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); margin: 0; padding: 0; }
+.tfc-topic { overflow: hidden; border-radius: clamp(22px, 2.6vw, 38px); list-style: none; scroll-margin-top: 16px; }
+.tfc-topic h2 { margin: 0; font: inherit; }
+.tfc-topic-head { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); width: 100%; min-height: clamp(104px, 13vw, 180px); padding: clamp(20px, 2.6vw, 38px) clamp(20px, 3vw, 46px); color: inherit; text-align: left; cursor: pointer; }
+.tfc-topic-no { align-self: flex-start; font-size: 12px; font-weight: 900; letter-spacing: .08em; opacity: .7; }
+.tfc-topic-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.tfc-topic-title { font-size: clamp(2rem, 5.4vw, 5.6rem); font-weight: 900; line-height: .92; letter-spacing: -.055em; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.tfc-topic-kicker { margin-top: clamp(8px, 1vw, 14px); font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.tfc-topic-count { font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; opacity: .8; white-space: nowrap; }
+.tfc-topic-plus { display: grid; flex: none; place-items: center; width: clamp(46px, 4.6vw, 64px); aspect-ratio: 1; border: 2px solid currentColor; border-radius: 50%; transition: transform .6s cubic-bezier(.22,1,.36,1), background-color .4s, border-color .4s; }
+.tfc-topic.is-open .tfc-topic-plus { transform: rotate(135deg); background: var(--topic-accent); border-color: var(--topic-accent); }
+@media (hover: hover) {
+  .tfc-topic-head:hover .tfc-topic-title { transform: translateX(10px); }
+  .tfc-topic-head:hover .tfc-topic-plus { transform: rotate(90deg) scale(1.06); }
+  .tfc-topic.is-open .tfc-topic-head:hover .tfc-topic-plus { transform: rotate(135deg) scale(1.06); }
 }
+.tfc-topic-head:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; border-radius: inherit; }
+.tfc-topic-panel { overflow: hidden; }
+.tfc-topic-body { padding-bottom: clamp(22px, 3vw, 44px); }
 
-/* Full-screen slide experience. */
-html:has(.tfc-root), html:has(.tfc-root) body { overflow: hidden; }
-.slide-shell { position: fixed; inset: 0; overflow: clip; background: #12060a; color: #fff4e2; touch-action: pan-y; }
-.slide-track { display: flex; width: max-content; height: 100svh; transition: transform .8s cubic-bezier(.22,1,.36,1); will-change: transform; }
-.deck-screen { position: relative; flex: none; width: 100vw; height: 100svh; overflow: hidden; }
-.deck-progress-bar { position: fixed; z-index: 111; inset: 0 0 auto; height: 3px; background: #ffffff20; }
-.deck-progress-bar span { display: block; height: 100%; width: 100%; transform-origin: left; transition: transform .55s cubic-bezier(.22,1,.36,1); background: linear-gradient(90deg,#c81d0d,#f7b92f,#ff8fc8,#1f3cff); }
-.deck-header { position: fixed; z-index: 105; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px,4vw,56px); pointer-events: none; }
-.deck-header button { pointer-events: auto; color: #fff; text-shadow: 0 2px 20px #0008; }
-.deck-brand { font-size: 25px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
-.deck-brand span { font-size: 11px; letter-spacing: .16em; vertical-align: super; }
-.deck-index { display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
-.deck-index span { font-size: 20px; line-height: 1; }
-.slide-controls { position: fixed; z-index: 104; bottom: 23px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid #ffffff35; border-radius: 100px; background: #15090ddb; color: #fff; box-shadow: 0 12px 35px #0004; backdrop-filter: blur(14px); }
-.slide-controls button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: background .25s, color .25s; }
-.slide-controls button:hover:not(:disabled) { color: #1a0a05; background: #fff4e2; }
-.slide-controls button:disabled { opacity: .28; cursor: default; }
-.slide-progress { display: flex; align-items: center; gap: 7px; min-width: 170px; padding: 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
-.slide-progress strong { font-size: 14px; }
-.slide-progress > span { opacity: .45; }
-.slide-progress em { overflow: hidden; max-width: 120px; margin-left: 5px; font-style: normal; text-overflow: ellipsis; opacity: .75; }
-.eyebrow { display: block; font-size: 11px; font-weight: 900; letter-spacing: .22em; line-height: 1.2; text-transform: uppercase; }
+/* The designs, in a row you can slide through. */
+.tfc-track { display: flex; gap: clamp(10px, 1.2vw, 16px); overflow-x: auto; overscroll-behavior-x: contain; padding: 4px clamp(20px, 3vw, 46px) 10px; scroll-padding-inline: clamp(20px, 3vw, 46px); scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.tfc-track::-webkit-scrollbar { display: none; }
+.tfc-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.tfc-track.is-dragging .tfc-slide { pointer-events: none; }
+.tfc-slide { flex: none; width: clamp(230px, 27vw, 380px); scroll-snap-align: start; }
+.tfc-slide button { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { .tfc-slide button:hover { transform: translateY(-6px); } }
+.tfc-slider-bar { display: flex; align-items: center; gap: 10px; margin: 16px clamp(20px, 3vw, 46px) 0; }
+.tfc-slider-progress { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.tfc-slider-progress span { position: absolute; inset: 0; background: currentColor; transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.tfc-slider-count { margin: 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.tfc-slider-bar button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1.5px solid currentColor; border-radius: 50%; color: inherit; transition: background-color .25s, transform .25s, opacity .25s; }
+.tfc-slider-bar button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 16%, transparent); transform: scale(1.05); }
+.tfc-slider-bar button:disabled { opacity: .3; cursor: default; }
 
-/* Welcome. The supplied ripple artwork remains the visual anchor. */
-.hero-screen { background: #170504; }
-.hero-ripple { position: absolute; inset: 0; overflow: hidden; }
-.hero-ripple img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.hero-ripple::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#130709d8 0%,#1307098c 55%,#13070945 100%); }
-.hero-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 6vw; width: 100%; height: 100%; padding: 96px clamp(24px,6vw,100px) 108px; }
-.hero-lockup { display: block; width: min(42vw,570px); max-height: 55vh; object-fit: contain; filter: drop-shadow(0 24px 44px #0009); }
-.hero-intro { width: min(49vw,660px); }
-.hero-intro .eyebrow { color: #f7b92f; }
-.hero-intro h1 { margin: 17px 0 28px; font-size: clamp(2.7rem,5.2vw,6.2rem); font-weight: 900; line-height: .98; letter-spacing: -.065em; }
-.hero-intro h1 em { color: #f7b92f; font-style: normal; }
-.hero-explore { display: inline-flex; align-items: center; gap: 28px; padding: 15px 20px 15px 25px; border-radius: 100px; background: #fff4e2; color: #170504; font-size: 13px; font-weight: 900; transition: transform .25s, background .25s; }
-.hero-explore:hover { transform: translateX(5px); background: #f7b92f; }
-.hero-direction { position: absolute; z-index: 1; left: clamp(24px,6vw,100px); bottom: 32px; color: #fff9; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+/* What some topics carry besides designs. */
+.tfc-links, .tfc-schedule, .tfc-account, .tfc-note { margin: 22px clamp(20px, 3vw, 46px) 0; }
+.tfc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfc-links a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid currentColor; border-radius: 100px; font-size: 13px; font-weight: 900; transition: background-color .25s; }
+.tfc-links a:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+.tfc-days { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tfc-days button { display: flex; flex: none; flex-direction: column; min-width: 68px; padding: 10px 12px; border: 1.5px solid currentColor; border-radius: 14px; color: inherit; text-align: left; font-size: 11px; transition: background-color .25s, color .25s; }
+.tfc-days button[aria-pressed=true] { background: #fff4e2; border-color: #fff4e2; color: #073f37; }
+.tfc-days strong { font-size: 16px; font-weight: 900; }
+.tfc-sessions { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 16px; }
+.tfc-sessions p { display: flex; flex-direction: column; font-size: 12px; font-weight: 700; }
+.tfc-sessions strong { font-size: clamp(18px, 2vw, 24px); font-weight: 900; letter-spacing: -.02em; }
+.tfc-account { display: flex; flex-direction: column; gap: 8px; max-width: 460px; padding: 18px; border: 1.5px solid currentColor; border-radius: 18px; }
+.tfc-account > span { font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.tfc-account > strong { font-size: clamp(26px, 3.4vw, 42px); font-weight: 900; letter-spacing: -.04em; }
+.tfc-account div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; }
+.tfc-account button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1.5px solid currentColor; border-radius: 100px; color: inherit; font-weight: 900; }
+.tfc-note { max-width: 460px; font-size: clamp(18px, 2vw, 22px); font-weight: 800; line-height: 1.3; }
 
-/* The topic index stays in view while the selected designs slide across. */
-.archive-screen { display: flex; flex-direction: column; gap: 20px; padding: 96px clamp(20px,4vw,56px) 87px; background: #12060a; }
-.archive-heading { flex: none; }
-.archive-heading .eyebrow { margin-bottom: 10px; color: #f7b92f; }
-.archive-heading h1 { max-width: 1200px; font-size: clamp(2.2rem,4.1vw,4.7rem); font-weight: 900; line-height: .98; letter-spacing: -.06em; }
-.archive-heading h1 span { color: #f7b92f; }
-.archive-layout { display: grid; grid-template-columns: minmax(220px,30%) minmax(0,1fr); flex: 1; gap: 20px; min-height: 0; }
-.topic-list { min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.topic-list::-webkit-scrollbar { display: none; }
-.topic-list button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 8px 10px 8px 0; border-top: 1px solid #ffffff3b; color: #fff4e2a8; text-align: left; transition: color .25s, padding .25s; }
-.topic-list button:last-child { border-bottom: 1px solid #ffffff3b; }
-.topic-list button:hover, .topic-list button.selected { color: #fff4e2; padding-left: 9px; }
-.topic-list button.selected { background: linear-gradient(90deg,#ffffff12,transparent); }
-.topic-number { width: 24px; flex: none; font-size: 10px; font-weight: 900; opacity: .65; }
-.topic-name { flex: 1; font-size: clamp(15px,1.45vw,21px); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; }
-.topic-plus { flex: none; transition: transform .3s; }
-.selected .topic-plus { transform: rotate(45deg); }
-.topic-panel { min-width: 0; min-height: 0; overflow: hidden; border-radius: 22px; transition: background-color .5s, color .5s; }
-.topic-inner { display: flex; flex-direction: column; min-height: 100%; max-height: 100%; overflow-y: auto; padding: clamp(18px,2.2vw,32px); scrollbar-width: thin; }
-.topic-panel-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex: none; margin-bottom: 20px; }
-.topic-panel-heading .eyebrow { opacity: .7; }
-.topic-panel-heading h2 { margin-top: 8px; font-size: clamp(2rem,3.4vw,4rem); font-weight: 900; line-height: .95; letter-spacing: -.06em; }
-.gallery-arrows { display: flex; gap: 6px; }
-.gallery-arrows button { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid currentColor; border-radius: 50%; transition: background .2s; }
-.gallery-arrows button:hover:not(:disabled) { background: #ffffff35; }
-.gallery-arrows button:disabled { opacity: .3; }
-.design-strip { display: flex; flex: none; gap: 12px; width: 100%; height: clamp(165px,32vh,310px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.design-strip::-webkit-scrollbar { display: none; }
-.strip-card { width: auto !important; height: 100%; aspect-ratio: 4/5; flex: none; scroll-snap-align: start; }
-.strip-card img { object-fit: cover; }
-.topic-hint { margin-top: auto; padding-top: 15px; font-size: 12px; font-weight: 700; opacity: .65; }
-.topic-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.topic-links a { display: inline-flex; align-items: center; gap: 12px; padding: 9px 13px; border: 1px solid currentColor; border-radius: 100px; font-size: 11px; font-weight: 900; }
-.topic-links a:hover { background: #ffffff30; }
-.schedule-details { margin-top: 12px; }
-.schedule-days { display: flex; gap: 5px; overflow-x: auto; }
-.schedule-days button { display: flex; flex-direction: column; min-width: 57px; padding: 7px 9px; border: 1px solid currentColor; border-radius: 10px; text-align: left; font-size: 11px; }
-.schedule-days button[aria-pressed=true] { background: #fff; color: #073f37; }
-.schedule-days strong { font-size: 14px; }
-.schedule-sessions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
-.schedule-sessions p { display: flex; flex-direction: column; font-size: 12px; }
-.schedule-sessions strong { font-size: 15px; }
-.partner-details { display: flex; flex-direction: column; gap: 7px; max-width: 420px; margin-top: 15px; padding: 15px; border: 1px solid currentColor; border-radius: 14px; }
-.partner-details > span { font-size: 11px; font-weight: 900; text-transform: uppercase; }
-.partner-details > strong { font-size: clamp(23px,3vw,36px); letter-spacing: -.04em; }
-.partner-details div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; }
-.partner-details button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid currentColor; border-radius: 100px; }
-.topic-note { margin-top: 20px; max-width: 430px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+/* ── Closing declaration ──────────────────────────────────────────────── */
+.tfc-declaration { position: relative; display: flex; flex-direction: column; min-height: 100svh; margin-top: clamp(12px, 2.4vw, 36px); overflow: hidden; background: #c81d0d; color: #fff4e2; }
+.tfc-declaration::before { content: ""; position: absolute; inset: 0; opacity: .14; background: url('/images/allabouttfc/ripple.webp') center/cover; mix-blend-mode: multiply; }
+.tfc-declaration-inner { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 90px clamp(24px, 6vw, 100px) 60px; }
+.tfc-declaration-inner .tfc-eyebrow { color: #f7b92f; }
+.tfc-declaration h2 { display: flex; flex-direction: column; margin: 25px 0 45px; font-size: clamp(4rem, 11vw, 12rem); font-weight: 900; line-height: .84; letter-spacing: -.07em; text-transform: uppercase; }
+.tfc-declaration h2 span:last-child { color: #f7b92f; }
+.tfc-declaration-footer { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+.tfc-declaration-footer p { font-size: clamp(20px, 2.4vw, 32px); font-weight: 900; line-height: 1.1; }
+.tfc-declaration-footer p strong { color: #f7b92f; }
+.tfc-declaration-footer div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfc-declaration-footer a, .tfc-declaration-footer button { padding: 13px 19px; border: 1.5px solid #fff4e2; border-radius: 100px; color: #fff4e2; font-size: 12px; font-weight: 900; transition: transform .25s; }
+.tfc-declaration-footer a { border-color: #f7b92f; background: #f7b92f; color: #1a0a05; }
+.tfc-declaration-footer a:hover, .tfc-declaration-footer button:hover { transform: translateY(-2px); }
+.tfc-credit { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 15px; padding: 0 clamp(24px, 6vw, 100px) 26px; font-size: 11px; font-weight: 700; opacity: .75; }
 
-/* Closing slide. */
-.declaration-screen { background: #c81d0d; color: #fff4e2; }
-.declaration-screen::before { content: ""; position: absolute; inset: 0; opacity: .14; background: url('/images/allabouttfc/ripple.webp') center/cover; mix-blend-mode: multiply; }
-.declaration-inner { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 90px clamp(24px,6vw,100px) 120px; }
-.declaration-inner .eyebrow { color: #f7b92f; }
-.declaration-inner h2 { display: flex; flex-direction: column; margin: 25px 0 45px; font-size: clamp(4.2rem,11vw,12rem); font-weight: 900; line-height: .84; letter-spacing: -.07em; text-transform: uppercase; }
-.declaration-inner h2 span:last-child { color: #f7b92f; }
-.declaration-footer { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
-.declaration-footer p { font-size: clamp(20px,2.4vw,32px); font-weight: 900; line-height: 1.1; }
-.declaration-footer p strong { color: #f7b92f; }
-.declaration-footer div { display: flex; gap: 8px; flex-wrap: wrap; }
-.declaration-footer a, .declaration-footer button { padding: 12px 18px; border: 1px solid #fff4e2; border-radius: 100px; font-size: 12px; font-weight: 900; }
-.declaration-footer a { border-color: #f7b92f; background: #f7b92f; color: #1a0a05; }
-.declaration-credit { position: absolute; z-index: 1; bottom: 24px; left: clamp(24px,6vw,100px); right: clamp(24px,6vw,100px); display: flex; justify-content: space-between; gap: 15px; font-size: 11px; font-weight: 700; opacity: .75; }
-
-/* Fast, direct opening instead of the old three-part message. */
+/* ── Intro: logo and dates, then straight in ─────────────────────────── */
 .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #170504; animation: tfc26-intro-out .55s ease 2.38s forwards; }
 .intro-ripple { position: absolute; inset: 0; opacity: .75; }
 .intro-ripple img { width: 100%; height: 100%; object-fit: cover; }
 .intro-ripple::after { content: ""; position: absolute; inset: 0; background: #17050465; }
-.intro-center { position: relative; z-index: 1; width: min(76vw,600px); text-align: center; animation: tfc26-intro-in 1.1s cubic-bezier(.22,1,.36,1) both; }
+.intro-center { position: relative; z-index: 1; width: min(76vw, 600px); text-align: center; animation: tfc26-intro-in 1.1s cubic-bezier(.22,1,.36,1) both; }
 .intro-center img { width: 100%; filter: drop-shadow(0 20px 30px #0008); }
-.intro-center p { margin-top: 26px; color: #fff4e2; font-size: clamp(17px,2vw,24px); font-weight: 800; line-height: 1.2; }
+.intro-center p { margin-top: 26px; color: #fff4e2; font-size: clamp(17px, 2vw, 24px); font-weight: 800; line-height: 1.2; }
 .intro-skip { position: absolute; z-index: 2; top: 25px; right: 30px; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
 @keyframes tfc26-intro-in { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes tfc26-intro-out { to { opacity: 0; visibility: hidden; } }
-.deck-menu { position: fixed; inset: 0; z-index: 130; overflow-y: auto; background: #12060a; color: #fff4e2; padding: 22px clamp(20px,4vw,56px); }
-.deck-menu-head, .deck-menu-foot { display: flex; justify-content: space-between; gap: 20px; }
-.deck-menu-head strong { font-size: 24px; font-weight: 900; }
-.deck-menu-head button, .deck-menu-foot button { font-size: 12px; font-weight: 900; text-transform: uppercase; }
-.deck-menu-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 35px; margin: 32px 0; }
-.deck-menu-list button { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #ffffff25; text-align: left; }
-.deck-menu-list button:hover, .deck-menu-list button[aria-current=page] { color: #f7b92f; }
-.deck-menu-list button span { font-size: 11px; font-weight: 900; }
-.deck-menu-list button strong { flex: 1; font-size: clamp(18px,2vw,27px); font-weight: 900; letter-spacing: -.04em; }
-.deck-menu-foot { color: #fff8; font-size: 12px; font-weight: 700; }
 
 @media (max-width: 760px) {
-  .hero-content { flex-direction: column; justify-content: center; gap: 26px; padding: 92px 24px 115px; text-align: center; }
-  .hero-lockup { width: min(72vw,420px); max-height: 33vh; }
-  .hero-intro { width: min(100%,540px); }
-  .hero-intro h1 { margin: 12px 0 20px; font-size: clamp(2.4rem,8.2vw,4rem); }
-  .hero-direction { left: 20px; right: 20px; bottom: 77px; text-align: center; font-size: 10px; }
-  .archive-screen { gap: 13px; padding: 80px 16px 75px; }
-  .archive-heading h1 { font-size: clamp(1.9rem,6vw,3.1rem); }
-  .archive-layout { display: flex; flex-direction: column; gap: 12px; }
-  .topic-list { display: flex; flex: none; gap: 7px; height: 46px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
-  .topic-list button, .topic-list button:last-child { width: auto; min-height: 0; flex: none; gap: 7px; padding: 9px 12px; border: 1px solid #ffffff40; border-radius: 100px; scroll-snap-align: center; }
-  .topic-list button.selected { padding-left: 12px; border-color: #f7b92f; background: #f7b92f; color: #1a0a05; }
-  .topic-name { font-size: 13px; letter-spacing: -.02em; }
-  .topic-number { width: auto; font-size: 9px; }
-  .topic-plus { display: none; }
-  .topic-panel { flex: 1; }
-  .topic-inner { padding: 17px; }
-  .topic-panel-heading { margin-bottom: 13px; }
-  .topic-panel-heading h2 { font-size: clamp(1.8rem,6vw,2.7rem); }
-  .design-strip { height: clamp(210px,47vh,440px); }
-  .declaration-inner { padding: 100px 25px 130px; }
-  .declaration-inner h2 { font-size: clamp(3.5rem,12vw,6rem); }
-  .declaration-footer { align-items: start; flex-direction: column; }
-  .declaration-credit { bottom: 78px; left: 25px; right: 25px; }
-  .deck-menu-list { grid-template-columns: 1fr; }
-  .deck-menu-foot { flex-direction: column; }
+  .tfc-hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
+  .tfc-topic-count { display: none; }
+  .tfc-slide { width: 74vw; }
+  .tfc-declaration-footer { flex-direction: column; align-items: start; }
 }
-@media (max-height: 690px) {
-  .archive-screen { gap: 10px; padding-top: 72px; }
-  .archive-heading h1 { font-size: clamp(1.8rem,3.5vw,3.5rem); }
-  .topic-panel-heading { margin-bottom: 10px; }
-  .design-strip { height: clamp(145px,28vh,230px); }
-}
-@media (max-width: 760px) and (max-height: 690px) {
-  .design-strip { height: clamp(175px,40vh,300px); }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .grain::after { animation: none; }
-  .slide-track, .deck-progress-bar span { transition-duration: 0s; }
-  .intro, .intro-center { animation: none; }
+  .grain::after, .tfc-hero-ripple img, .intro, .intro-center { animation: none; }
+  .tfc-topic-title, .tfc-topic-plus, .tfc-slide button { transition: none; }
 }

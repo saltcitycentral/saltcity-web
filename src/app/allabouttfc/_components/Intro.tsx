@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "tfc26-site-intro-v2";
+export const KEY = "tfc26-site-intro-v2";
+export const INTRO_DONE = "tfc:intro-done";
 const LENGTH = 2900;
 export const REPLAY = "tfc:replay";
 
@@ -32,7 +33,7 @@ export default function Intro() {
     const end = setTimeout(() => setPlaying(false), LENGTH);
     const escape = (event: KeyboardEvent) => event.key === "Escape" && setPlaying(false);
     window.addEventListener("keydown", escape);
-    return () => { clearTimeout(end); window.removeEventListener("keydown", escape); delete document.documentElement.dataset.intro; };
+    return () => { clearTimeout(end); window.removeEventListener("keydown", escape); delete document.documentElement.dataset.intro; window.dispatchEvent(new Event(INTRO_DONE)); };
   }, [playing, run]);
 
   if (!playing) return null;
