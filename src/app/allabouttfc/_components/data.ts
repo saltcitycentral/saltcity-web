@@ -1,0 +1,188 @@
+/**
+ * Everything editable about the site lives here: dates, links, the sections
+ * and the designs each one shows.
+ *
+ * Previews and full-size downloads live in /public/images/allabouttfc.
+ */
+
+export const EVENT = {
+  name: "The Faith Convention",
+  short: "TFC",
+  year: 2026,
+  theme: "MULTIPLY",
+  dates: "8–13 December",
+  place: "Warri",
+  venue: "Centre of Discipleship",
+  address: "20 Okumagba Avenue, Warri",
+  /** First session, Tuesday evening. */
+  start: "2026-12-08T16:30:00+01:00",
+};
+
+export const LINKS = {
+  map: "https://www.google.com/maps/search/?api=1&query=20+Okumagba+Avenue+Warri+Delta+State",
+  youtube: "https://youtube.com/@saltcitycentral",
+  whatsapp: "https://chat.whatsapp.com/BzDAhudAQ3oHblsdtPgwIV?mode=gi_t",
+  telegram: "https://t.me/mysaltcity",
+  church: "/",
+  calendar:
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=The+Faith+Convention+2026+%E2%80%94+MULTIPLY" +
+    "&dates=20261208T153000Z/20261213T130000Z" +
+    "&location=Centre+of+Discipleship%2C+20+Okumagba+Avenue%2C+Warri%2C+Delta+State",
+};
+
+export const PARTNER_ACCOUNT = { bank: "Zenith Bank", name: "SaltCity Church", number: "1015095018" };
+
+export type Design = {
+  id: string;
+  title: string;
+  /** Optimized preview in /public/designs. */
+  src?: string;
+  downloadSrc?: string;
+  /** width / height, e.g. 4/5 for 1080×1350. */
+  ratio?: number;
+  /** Two colours for the placeholder. */
+  tone?: [string, string];
+};
+
+/** Each section of the page, in order, with its colour and its designs. */
+export type Section = {
+  id: string;
+  no: string;
+  title: string;
+  kicker: string;
+  bg: string;
+  fg: string;
+  accent: string;
+  designs: Design[];
+};
+
+const d = (id: string, title: string, tone: [string, string], ratio = 4 / 5): Design => ({ id, title, tone, ratio });
+const IMG = "/images/allabouttfc";
+const art = (id: string, title: string, file: string): Design => ({
+  id, title, src: `${IMG}/${file}.webp`, downloadSrc: `${IMG}/downloads/tfc-2026-${id}.jpg`, ratio: 4 / 5,
+});
+
+export const SECTIONS: Section[] = [
+  {
+    id: "about",
+    no: "01",
+    title: "About TFC",
+    kicker: "What it is",
+    bg: "#c81d0d",
+    fg: "#fff4e2",
+    accent: "#f7b92f",
+    designs: [
+      art("about-cover", "What is TFC", "about-cover"),
+      art("about-1", "A Word of Faith conference", "about-1"),
+      art("about-2", "The Word of Faith", "about-2"),
+      art("about-3", "A believers’ camp meeting", "about-3"),
+      art("about-flyer", "TFC 2026 flyer", "about-flyer"),
+    ],
+  },
+  {
+    id: "prepare",
+    no: "02",
+    title: "How to prepare",
+    kicker: "Before you come",
+    bg: "#f7b92f",
+    fg: "#1a0a05",
+    accent: "#c81d0d",
+    designs: [
+      art("prepare-cover", "How to prepare", "prepare-cover"),
+      art("prepare-1", "Preparation", "prepare-1"),
+      art("prepare-2", "Come for the Word", "prepare-2"),
+      art("prepare-3", "Pray", "prepare-3"),
+      art("prepare-4", "Plan", "prepare-4"),
+      art("prepare-5", "Publicize", "prepare-5"),
+      art("prepare-title", "How to prepare for TFC", "prepare-title"),
+      art("prayers", "TFC prayers", "prayers"),
+    ],
+  },
+  {
+    id: "connect",
+    no: "03",
+    title: "How to connect",
+    kicker: "In the room or online",
+    bg: "#1f3cff",
+    fg: "#ffffff",
+    accent: "#f7b92f",
+    designs: [art("connect-online", "Attend TFC online", "connect-online")],
+  },
+  {
+    id: "confessions",
+    no: "04",
+    title: "TFC confessions",
+    kicker: "Say it out loud",
+    bg: "#e8540f",
+    fg: "#fff4e2",
+    accent: "#1a0a05",
+    designs: [
+      art("conf-cover", "TFC confession", "confessions-cover"),
+      art("conf-1", "Confession · prayer", "confessions-1"),
+      art("conf-2", "Confession · people", "confessions-2"),
+      art("conf-3", "Confession · the Spirit", "confessions-3"),
+    ],
+  },
+  {
+    id: "children",
+    no: "05",
+    title: "Children care",
+    kicker: "Children Faith Convention",
+    bg: "#ff8fc8",
+    fg: "#2a0a1e",
+    accent: "#1f3cff",
+    designs: [
+      art("kids-1", "Children Faith Convention", "children"),
+    ],
+  },
+  {
+    id: "schedule",
+    no: "06",
+    title: "TFC schedule",
+    kicker: "Six days",
+    bg: "#0b6e5f",
+    fg: "#f2fff9",
+    accent: "#f7b92f",
+    designs: [d("schedule-1", "TFC schedule", ["#073f37", "#38c3a0"])],
+  },
+  {
+    id: "kpi",
+    no: "07",
+    title: "TFC KPI",
+    kicker: "What we're believing for",
+    bg: "#5b2bd6",
+    fg: "#f6f1ff",
+    accent: "#f7b92f",
+    designs: [d("kpi-1", "TFC KPI", ["#2a0f7a", "#ff5fa2"])],
+  },
+  {
+    id: "playlist",
+    no: "08",
+    title: "TFC playlist",
+    kicker: "Songs for the week",
+    bg: "#0d0b10",
+    fg: "#f5f5f5",
+    accent: "#ff5fa2",
+    designs: [d("playlist-1", "TFC playlist", ["#ff5fa2", "#5b2bd6"], 1)],
+  },
+  {
+    id: "partner",
+    no: "09",
+    title: "Partner",
+    kicker: "Sow into the convention",
+    bg: "#fff4e2",
+    fg: "#1a0a05",
+    accent: "#c81d0d",
+    designs: [art("partner-1", "Partner with TFC", "prepare-6")],
+  },
+];
+
+export const SCHEDULE = [
+  { day: "Tue", date: "8 Dec", items: [{ time: "4:30 PM", what: "The Blessing of Sons" }] },
+  { day: "Wed", date: "9 Dec", items: [{ time: "9:00 AM", what: "Morning session" }, { time: "4:30 PM", what: "Evening session" }] },
+  { day: "Thu", date: "10 Dec", items: [{ time: "9:00 AM", what: "Morning session" }, { time: "4:30 PM", what: "Evening session" }] },
+  { day: "Fri", date: "11 Dec", items: [{ time: "9:00 AM", what: "Morning session" }, { time: "4:30 PM", what: "Evening session" }] },
+  { day: "Sat", date: "12 Dec", items: [{ time: "9:00 AM", what: "School of Ministry" }, { time: "Evening", what: "Joy Night" }] },
+  { day: "Sun", date: "13 Dec", items: [{ time: "9:00 AM", what: "TFC Thanksgiving" }] },
+];

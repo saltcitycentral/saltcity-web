@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/nav/Header";
 import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 import StructuredData from "@/components/seo/StructuredData";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -106,9 +107,9 @@ export default function RootLayout({
     <html lang="en-NG" className={galano.variable}>
       <body className="font-sans">
         <StructuredData />
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         {children}
-        <Footer />
+        <SiteChrome><Footer /></SiteChrome>
       </body>
     </html>
   );
