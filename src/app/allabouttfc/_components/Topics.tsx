@@ -213,12 +213,15 @@ function Topic({
       ref={setRef}
       id={section.id}
       className={`tfc-topic${open ? " is-open" : ""}`}
-      style={{ background: section.bg, color: section.fg, "--topic-accent": section.accent } as React.CSSProperties}
+      style={{ background: section.bg, color: section.fg, "--topic-accent": section.accent, "--topic-glow": section.glow, "--topic-delay": `${index * -2.3}s` } as React.CSSProperties}
       initial={quiet ? false : { opacity: 0, y: 70 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
       transition={{ duration: 0.85, ease: EASE, delay: (index % 3) * 0.06 }}
     >
+      {/* A second colour drifting through the box, and the TFC ripple rings. */}
+      <span className="tfc-topic-glow" aria-hidden />
+      <span className="tfc-topic-rings" aria-hidden />
       <h2>
         <button
           type="button"
