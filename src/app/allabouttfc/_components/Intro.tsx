@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export const KEY = "tfc26-site-intro-v2";
 export const INTRO_DONE = "tfc:intro-done";
-const LENGTH = 2900;
+const LENGTH = 2400;
 export const REPLAY = "tfc:replay";
 
 export default function Intro() {
@@ -38,8 +38,7 @@ export default function Intro() {
 
   if (!playing) return null;
   return <div key={run} className="intro" role="dialog" aria-modal="true" aria-label="The Faith Convention introduction">
-    <div className="intro-ripple" aria-hidden><img src="/images/allabouttfc/ripple.webp" alt="" /></div>
-    <div className="intro-center"><img src="/images/allabouttfc/logo-date.png" alt="The Faith Convention, 8–13 December 2026" /><p>All about The Faith Convention.</p></div>
-    <button type="button" onClick={() => setPlaying(false)} className="intro-skip">Skip intro</button>
+    <img className="intro-logo" src="/images/allabouttfc/logo-date.png" alt="The Faith Convention, 8–13 December 2026" />
+    <button type="button" onClick={() => setPlaying(false)} className="intro-skip">Skip</button>
   </div>;
 }

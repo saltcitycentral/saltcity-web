@@ -44,7 +44,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* A cover painted before hydration, so the page never flashes before the intro. */
-.cover { display: none; position: fixed; inset: 0; z-index: 190; background: #170504; }
+.cover { display: none; position: fixed; inset: 0; z-index: 190; background: #12060a; }
 
 .tfc-page { position: relative; min-height: 100vh; background: #12060a; color: #fff4e2; }
 .tfc-eyebrow { display: block; font-size: 11px; font-weight: 900; letter-spacing: .22em; line-height: 1.2; text-transform: uppercase; }
@@ -84,7 +84,6 @@ html.lenis, html.lenis body { height: auto; }
 .tfc-topic-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .tfc-topic-title { font-size: clamp(2rem, 5.4vw, 5.6rem); font-weight: 900; line-height: .92; letter-spacing: -.055em; transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .tfc-topic-kicker { margin-top: clamp(8px, 1vw, 14px); font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
-.tfc-topic-count { font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; opacity: .8; white-space: nowrap; }
 .tfc-topic-plus { display: grid; flex: none; place-items: center; width: clamp(46px, 4.6vw, 64px); aspect-ratio: 1; border: 2px solid currentColor; border-radius: 50%; transition: transform .6s cubic-bezier(.22,1,.36,1), background-color .4s, border-color .4s; }
 .tfc-topic.is-open .tfc-topic-plus { transform: rotate(135deg); background: var(--topic-accent); border-color: var(--topic-accent); }
 @media (hover: hover) {
@@ -107,9 +106,8 @@ html.lenis, html.lenis body { height: auto; }
 .tfc-slide button { transition: transform .5s cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) { .tfc-slide button:hover { transform: translateY(-6px); } }
 .tfc-slider-bar { display: flex; align-items: center; gap: 10px; margin: 16px clamp(20px, 3vw, 46px) 0; }
-.tfc-slider-progress { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.tfc-slider-progress { position: relative; flex: 1; margin-right: 8px; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
 .tfc-slider-progress span { position: absolute; inset: 0; background: currentColor; transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1); }
-.tfc-slider-count { margin: 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 .tfc-slider-bar button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1.5px solid currentColor; border-radius: 50%; color: inherit; transition: background-color .25s, transform .25s, opacity .25s; }
 .tfc-slider-bar button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 16%, transparent); transform: scale(1.05); }
 .tfc-slider-bar button:disabled { opacity: .3; cursor: default; }
@@ -149,27 +147,22 @@ html.lenis, html.lenis body { height: auto; }
 .tfc-declaration-footer a:hover, .tfc-declaration-footer button:hover { transform: translateY(-2px); }
 .tfc-credit { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 15px; padding: 0 clamp(24px, 6vw, 100px) 26px; font-size: 11px; font-weight: 700; opacity: .75; }
 
-/* ── Intro: logo and dates, then straight in ─────────────────────────── */
-.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #170504; animation: tfc26-intro-out .55s ease 2.38s forwards; }
-.intro-ripple { position: absolute; inset: 0; opacity: .75; }
-.intro-ripple img { width: 100%; height: 100%; object-fit: cover; }
-.intro-ripple::after { content: ""; position: absolute; inset: 0; background: #17050465; }
-.intro-center { position: relative; z-index: 1; width: min(76vw, 600px); text-align: center; animation: tfc26-intro-in 1.1s cubic-bezier(.22,1,.36,1) both; }
-.intro-center img { width: 100%; filter: drop-shadow(0 20px 30px #0008); }
-.intro-center p { margin-top: 26px; color: #fff4e2; font-size: clamp(17px, 2vw, 24px); font-weight: 800; line-height: 1.2; }
-.intro-skip { position: absolute; z-index: 2; top: 25px; right: 30px; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
-@keyframes tfc26-intro-in { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: none; } }
+/* ── Intro: just the logo and dates, then straight in ────────────────── */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #12060a; animation: tfc26-intro-out .6s ease 1.8s forwards; }
+.intro-logo { width: min(72vw, 520px); animation: tfc26-intro-in 1s cubic-bezier(.22,1,.36,1) both; }
+.intro-skip { position: absolute; top: 24px; right: 28px; color: #fff4e2; font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; opacity: .6; transition: opacity .2s; }
+.intro-skip:hover { opacity: 1; }
+@keyframes tfc26-intro-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes tfc26-intro-out { to { opacity: 0; visibility: hidden; } }
 
 @media (max-width: 760px) {
   .tfc-hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
-  .tfc-topic-count { display: none; }
-  .tfc-slide { width: 74vw; }
+    .tfc-slide { width: 74vw; }
   .tfc-declaration-footer { flex-direction: column; align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain::after, .tfc-hero-ripple img, .intro, .intro-center { animation: none; }
+  .grain::after, .tfc-hero-ripple img, .intro, .intro-logo { animation: none; }
   .tfc-topic-title, .tfc-topic-plus, .tfc-slide button, .tfc-topic-head::before { transition: none; }
   .tfc-topic-glow, .tfc-topic-rings { animation: none; }
   .tfc-topic-glow { transform: translate(20%, -50%); }
