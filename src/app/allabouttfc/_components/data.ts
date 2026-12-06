@@ -159,9 +159,9 @@ export const SECTIONS: Section[] = [
     no: "08",
     title: "TFC playlist",
     kicker: "Songs for the week",
-    bg: "#0d0b10",
-    fg: "#f5f5f5",
-    accent: "#ff5fa2",
+    bg: "#00b3c7",
+    fg: "#06222a",
+    accent: "#fff4e2",
     designs: [d("playlist-1", "TFC playlist", ["#ff5fa2", "#5b2bd6"], 1)],
   },
   {
