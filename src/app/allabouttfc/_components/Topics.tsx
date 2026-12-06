@@ -108,7 +108,6 @@ function Slider({ designs, title }: { designs: Design[]; title: string }) {
           <span className="tfc-slider-progress" aria-hidden>
             <span style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} />
           </span>
-          <span className="tfc-slider-count">{designs.length} designs</span>
           <button type="button" onClick={() => step(-1)} disabled={edges.start} aria-label="Previous design">
             <ArrowLeft size={18} />
           </button>
@@ -235,9 +234,6 @@ function Topic({
           <span className="tfc-topic-text">
             <span className="tfc-topic-title">{section.title}</span>
             <span className="tfc-topic-kicker">{section.kicker}</span>
-          </span>
-          <span className="tfc-topic-count">
-            {designs.length > 0 ? `${designs.length} design${designs.length === 1 ? "" : "s"}` : "Details"}
           </span>
           <span className="tfc-topic-plus" aria-hidden>
             <Plus size={22} strokeWidth={2.4} />
