@@ -31,7 +31,7 @@ export default function Hero() {
   return (
     <section ref={ref} id="top" className="tfc-hero">
       <div className="tfc-hero-ripple" aria-hidden>
-        <img src="/images/allabouttfc/ripple.webp" alt="" />
+        <img src="/images/allabouttfc/ripple.webp" alt="" decoding="async" />
       </div>
       <motion.div className="tfc-hero-inner" style={{ y, scale, opacity }}>
         <h1>
@@ -50,7 +50,7 @@ export default function Hero() {
           </span>
           {/* The logo finishes the sentence. */}
           <motion.img
-            src="/images/allabouttfc/logo.png"
+            src="/images/allabouttfc/logo.webp"
             alt="The Faith Convention"
             className="tfc-hero-logo"
             initial={quiet ? false : { opacity: 0, y: 30, scale: 0.9 }}

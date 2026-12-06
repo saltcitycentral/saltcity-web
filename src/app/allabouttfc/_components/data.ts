@@ -36,8 +36,10 @@ export const PARTNER_ACCOUNT = { bank: "Zenith Bank", name: "SaltCity Church", n
 export type Design = {
   id: string;
   title: string;
-  /** Optimized preview in /public/designs. */
+  /** The full preview, for the lightbox. */
   src?: string;
+  /** A smaller copy for the cards. */
+  thumb?: string;
   downloadSrc?: string;
   /** width / height, e.g. 4/5 for 1080×1350. */
   ratio?: number;
@@ -62,7 +64,7 @@ export type Section = {
 const d = (id: string, title: string, tone: [string, string], ratio = 4 / 5): Design => ({ id, title, tone, ratio });
 const IMG = "/images/allabouttfc";
 const art = (id: string, title: string, file: string): Design => ({
-  id, title, src: `${IMG}/${file}.webp`, downloadSrc: `${IMG}/downloads/tfc-2026-${id}.jpg`, ratio: 4 / 5,
+  id, title, src: `${IMG}/${file}.webp`, thumb: `${IMG}/thumbs/${file}.webp`, downloadSrc: `${IMG}/downloads/tfc-2026-${id}.jpg`, ratio: 4 / 5,
 });
 
 export const SECTIONS: Section[] = [
