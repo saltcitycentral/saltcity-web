@@ -12,6 +12,11 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* The header and footer wrapper adds no box of its own; full-screen pages
+   (the convention guide, .tfc-root) leave it out entirely. */
+.site-chrome { display: contents; }
+body:has(.tfc-root) .site-chrome { display: none; }
+
 /* Keep the page neutral */
 body {
   background: #ffffff;

@@ -1,12 +1,8 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-
-/** Pages that run full screen on their own, without the church header and footer. */
-const STANDALONE = ["/allabouttfc"];
-
+/**
+ * The church header and footer. They are hidden with CSS on full-screen pages
+ * such as the convention guide (see globals.css), which works the same at
+ * saltcitycentral.org/allabouttfc and at allabouttfc.com.
+ */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname() ?? "";
-  if (STANDALONE.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return null;
-  return <>{children}</>;
+  return <div className="site-chrome">{children}</div>;
 }
