@@ -95,9 +95,9 @@ function Slider({ designs, title }: { designs: Design[]; title: string }) {
           <motion.div
             key={design.id}
             className="tfc-slide"
-            initial={quiet ? false : { opacity: 0, x: 60, rotate: 2 }}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ delay: 0.12 + i * 0.07, duration: 0.7, ease: EASE }}
+            initial={quiet ? false : { opacity: 0, x: 48 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.06 + i * 0.045, duration: 0.5, ease: EASE }}
           >
             <DesignCard design={design} rounded="rounded-[18px]" />
           </motion.div>
@@ -207,6 +207,12 @@ function Topic({
   const quiet = useReducedMotion();
   const designs = section.designs.filter((d) => d.src);
   const panel = `${section.id}-panel`;
+  const warmed = useRef(false);
+  const warm = () => {
+    if (warmed.current) return;
+    warmed.current = true;
+    for (const d of designs) if (d.thumb) new Image().src = d.thumb;
+  };
   return (
     <motion.li
       ref={setRef}
@@ -228,6 +234,9 @@ function Topic({
           aria-expanded={open}
           aria-controls={panel}
           onClick={onToggle}
+          // Fetch the designs while the finger or pointer is still on its way.
+          onPointerEnter={warm}
+          onPointerDown={warm}
           data-cursor={open ? "Close" : "Open"}
         >
           <span className="tfc-topic-no">{section.no}</span>
@@ -251,7 +260,7 @@ function Topic({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ height: { duration: quiet ? 0 : 0.65, ease: EASE }, opacity: { duration: quiet ? 0 : 0.35 } }}
+            transition={{ height: { duration: quiet ? 0 : 0.45, ease: EASE }, opacity: { duration: quiet ? 0 : 0.25 } }}
           >
             <div className="tfc-topic-body">
               {designs.length > 0 && <Slider designs={designs} title={section.title} />}
@@ -290,7 +299,7 @@ export default function Topics() {
     setOpen(next);
     history.replaceState(history.state, "", next ? `#${next}` : location.pathname);
     // Let the box above close first, then glide to the one just opened.
-    if (next) reveal(next, open ? 420 : 120);
+    if (next) reveal(next, open ? 300 : 60);
   };
 
   return (

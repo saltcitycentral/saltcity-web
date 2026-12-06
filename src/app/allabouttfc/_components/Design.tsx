@@ -15,7 +15,16 @@ export function DesignArt({ design, big = false }: { design: Design; big?: boole
   if (design.src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={design.src} alt={design.title} className="block h-full w-full object-contain" style={{ aspectRatio: ratio }} draggable={false} loading={big ? "eager" : "lazy"} />
+      <img
+        src={big ? design.src : (design.thumb ?? design.src)}
+        alt={design.title}
+        className="block h-full w-full object-contain"
+        // Full size, the card's copy shows underneath until the big one arrives.
+        style={{ aspectRatio: ratio, ...(big && design.thumb ? { background: `url(${design.thumb}) center/contain no-repeat` } : {}) }}
+        draggable={false}
+        loading={big ? "eager" : "lazy"}
+        decoding="async"
+      />
     );
   }
   const w = 1080;
@@ -59,8 +68,12 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
     if (!current) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setCurrent(null);
     window.addEventListener("keydown", onKey);
+    // The page behind stays put while a design is open.
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
+      html.style.overflow = "";
     };
   }, [current]);
 
@@ -70,17 +83,21 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
       <AnimatePresence>
         {current && (
           <motion.div
-            className="fixed inset-0 z-[120] grid place-items-center bg-black/80 p-4 backdrop-blur-md sm:p-10"
+            className="fixed inset-0 z-[120] grid place-items-center bg-black/90 p-4 sm:p-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setCurrent(null)}
             role="dialog"
             aria-modal="true"
             aria-label={current.title}
           >
             <motion.div
-              layoutId={`art-${current.id}`}
+              initial={{ scale: 0.94, y: 12 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative max-h-[82vh] max-w-[92vw] overflow-hidden rounded-2xl shadow-2xl"
               style={{ aspectRatio: current.ratio ?? 4 / 5, height: "min(82vh, 115vw)" }}
               onClick={(e) => e.stopPropagation()}
@@ -172,18 +189,21 @@ export function Actions({ design, light = false, download = true }: { design: De
 export function DesignCard({ design, className = "", rounded = "rounded-2xl" }: { design: Design; className?: string; rounded?: string }) {
   const { open } = useLightbox();
   return (
-    <motion.button
+    <button
       type="button"
-      layoutId={`art-${design.id}`}
       onClick={() => open(design)}
+      // Start fetching the full size as soon as a finger or pointer lands.
+      onPointerDown={() => {
+        if (design.src) new Image().src = design.src;
+      }}
       data-cursor="View"
       className={`group relative block w-full overflow-hidden ${rounded} shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] ${className}`}
       aria-label={`View ${design.title}`}
     >
       <DesignArt design={design} />
-      <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+      <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100">
         <Expand size={15} />
       </span>
-    </motion.button>
+    </button>
   );
 }
