@@ -95,8 +95,6 @@ export const SECTIONS: Section[] = [
       art("prepare-3", "Pray", "prepare-3"),
       art("prepare-4", "Plan", "prepare-4"),
       art("prepare-5", "Publicize", "prepare-5"),
-      art("prepare-title", "How to prepare for TFC", "prepare-title"),
-      art("prayers", "TFC prayers", "prayers"),
     ],
   },
   {
