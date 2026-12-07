@@ -42,7 +42,7 @@ function check(f: Fields): Errors {
   if (f.fullName.trim().split(/\s+/).filter(Boolean).length < 2) e.fullName = "Your first and last name, please.";
   if (f.phone.replace(/\D/g, "").length < 10) e.phone = "A phone number we can reach you on.";
   if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "That email doesn't look right.";
-  if (f.location.trim().length < 2) e.location = "The city or town you're coming from.";
+  if (f.location.trim().length < 2) e.location = "The area you're coming from.";
   if (!f.gender) e.gender = "Choose one.";
   if (!f.ageRange) e.ageRange = "Choose one.";
   if (!f.attending) e.attending = "Choose one.";
@@ -271,8 +271,8 @@ export default function Register() {
           value={f.location}
           error={errors.location}
           onChange={(v) => set("location", v)}
-          autoComplete="address-level2"
-          placeholder="City or town, e.g. Warri"
+          autoComplete="off"
+          placeholder="e.g. Udu, Ekpan, Jakpa"
         />
         <Choices name="gender" label="Gender" options={["Male", "Female"]} value={f.gender} error={errors.gender} onChange={(v) => set("gender", v)} />
         <Choices name="ageRange" label="Age" options={AGE_RANGES} value={f.ageRange} error={errors.ageRange} onChange={(v) => set("ageRange", v)} />

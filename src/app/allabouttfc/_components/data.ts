@@ -89,10 +89,10 @@ export const SECTIONS: Section[] = [
     no: "01",
     title: "Register for TFC",
     kicker: "Free · takes a minute",
-    bg: "#fff4e2",
+    bg: "#c8f03c",
     fg: "#12060a",
-    accent: "#c81d0d",
-    glow: "#ffb36b",
+    accent: "#12060a",
+    glow: "#fff06a",
     designs: [],
   },
   {
