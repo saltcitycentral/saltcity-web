@@ -14,6 +14,11 @@ const API_KEY = process.env.TFC_REGISTER_API_KEY || "";
 
 const text = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+/** Lets the form know whether the sheet is connected yet. */
+export async function GET() {
+  return NextResponse.json({ ready: Boolean(WEBAPP_URL) }, { headers: { "Cache-Control": "no-store" } });
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();

@@ -143,11 +143,18 @@ export default function Register() {
   const [tried, setTried] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
   const [done, setDone] = useState<string | null>(null);
+  // Whether the sheet behind the form is connected; until it is, say so
+  // rather than take answers that can't be saved.
+  const [ready, setReady] = useState<boolean | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const trap = useRef<HTMLInputElement>(null);
 
   // Someone who registered on this phone sees that, not an empty form.
   useEffect(() => {
+    fetch("/api/tfc-register", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setReady(Boolean(d?.ready)))
+      .catch(() => setReady(true));
     try {
       const name = localStorage.getItem(DONE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- only known on the client
@@ -233,6 +240,20 @@ export default function Register() {
           >
             Register someone else
           </button>
+        </div>
+      </div>
+    );
+
+  if (ready === null) return <p className="tfc-note tfc-form-wait">One moment…</p>;
+  if (!ready)
+    return (
+      <div className="tfc-registered">
+        <h3>Registration opens very soon.</h3>
+        <p>Check back shortly, or join the WhatsApp updates to hear the moment it opens.</p>
+        <div className="tfc-registered-links">
+          <a href={LINKS.whatsapp} target="_blank" rel="noreferrer">
+            WhatsApp updates ↗
+          </a>
         </div>
       </div>
     );
