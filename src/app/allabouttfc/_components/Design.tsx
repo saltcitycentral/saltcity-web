@@ -9,7 +9,7 @@ import type { Design } from "./data";
  * A design: the real file once it's in /public/designs, otherwise a
  * placeholder the same shape, so the page can be judged before the art lands.
  */
-export function DesignArt({ design, big = false }: { design: Design; big?: boolean }) {
+export function DesignArt({ design, big = false, eager = false }: { design: Design; big?: boolean; eager?: boolean }) {
   const ratio = design.ratio ?? 4 / 5;
   const [a, b] = design.tone ?? ["#c81d0d", "#f7b92f"];
   if (design.src) {
@@ -22,7 +22,7 @@ export function DesignArt({ design, big = false }: { design: Design; big?: boole
         // Full size, the card's copy shows underneath until the big one arrives.
         style={{ aspectRatio: ratio, ...(big && design.thumb ? { background: `url(${design.thumb}) center/contain no-repeat` } : {}) }}
         draggable={false}
-        loading={big ? "eager" : "lazy"}
+        loading={big || eager ? "eager" : "lazy"}
         decoding="async"
       />
     );
@@ -186,7 +186,7 @@ export function Actions({ design, light = false, download = true }: { design: De
 }
 
 /** A design you can open full screen. */
-export function DesignCard({ design, className = "", rounded = "rounded-2xl" }: { design: Design; className?: string; rounded?: string }) {
+export function DesignCard({ design, className = "", rounded = "rounded-2xl", eager = false }: { design: Design; className?: string; rounded?: string; eager?: boolean }) {
   const { open } = useLightbox();
   return (
     <button
@@ -200,7 +200,7 @@ export function DesignCard({ design, className = "", rounded = "rounded-2xl" }: 
       className={`group relative block w-full overflow-hidden ${rounded} shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] ${className}`}
       aria-label={`View ${design.title}`}
     >
-      <DesignArt design={design} />
+      <DesignArt design={design} eager={eager} />
       <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100">
         <Expand size={15} />
       </span>
