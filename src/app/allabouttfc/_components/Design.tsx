@@ -23,7 +23,6 @@ export function DesignArt({ design, big = false, eager = false }: { design: Desi
         style={{ aspectRatio: ratio, ...(big && design.thumb ? { background: `url(${design.thumb}) center/contain no-repeat` } : {}) }}
         draggable={false}
         loading={big || eager ? "eager" : "lazy"}
-        decoding="async"
       />
     );
   }
