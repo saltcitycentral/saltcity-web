@@ -121,6 +121,49 @@ html[data-intro] { overflow: hidden; }
 .tfc-account button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1.5px solid currentColor; border-radius: 100px; color: inherit; font-weight: 900; }
 .tfc-note { max-width: 460px; font-size: clamp(18px, 2vw, 22px); font-weight: 800; line-height: 1.3; }
 
+/* ── Registration form (inside the Register box) ─────────────────────── */
+.tfc-form { margin: 4px clamp(20px, 3vw, 46px) 0; max-width: 980px; }
+.tfc-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(14px, 2vw, 26px); }
+.tfc-field { display: flex; flex-direction: column; gap: 9px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tfc-field-wide { grid-column: 1 / -1; }
+.tfc-reg-label, .tfc-field legend { padding: 0; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.tfc-field legend { margin-bottom: 9px; }
+.tfc-reg-label small, .tfc-field legend small { font-weight: 700; letter-spacing: .04em; text-transform: none; opacity: .6; }
+.tfc-field input:not([type=radio]):not([type=checkbox]) { width: 100%; height: 58px; padding: 0 18px; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 16px; background: color-mix(in srgb, currentColor 4%, #fff); color: inherit; font: inherit; font-size: 17px; font-weight: 700; outline: none; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.tfc-field input::placeholder { color: currentColor; opacity: .35; font-weight: 600; }
+.tfc-field input:hover { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.tfc-field input:focus { border-color: var(--topic-accent); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 18%, transparent); }
+.tfc-field input[aria-invalid=true] { border-color: #c81d0d; }
+.tfc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfc-chip { position: relative; cursor: pointer; }
+.tfc-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tfc-chip span { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 100px; background: color-mix(in srgb, currentColor 4%, #fff); font-size: 14px; font-weight: 800; transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.tfc-chip span svg { display: none; }
+.tfc-chip:hover span { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.tfc-chip:active span { transform: scale(.96); }
+.tfc-chip input:checked + span { border-color: var(--topic-fg); background: var(--topic-fg); color: var(--topic-bg); }
+.tfc-chip input:checked + span svg { display: block; }
+.tfc-chip input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 30%, transparent); }
+.tfc-field[aria-invalid=true] .tfc-chip span { border-color: color-mix(in srgb, #c81d0d 55%, transparent); }
+.tfc-error { margin: 0; color: #c81d0d; font-size: 13px; font-weight: 800; }
+.tfc-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.tfc-form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; }
+.tfc-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; height: 62px; padding: 0 30px; border-radius: 100px; background: var(--topic-accent); color: #fff4e2; font-size: 17px; font-weight: 900; letter-spacing: -.01em; transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s; }
+.tfc-submit:hover:not(:disabled) { transform: translateY(-2px); }
+.tfc-submit:active:not(:disabled) { transform: scale(.97); }
+.tfc-submit:disabled { opacity: .75; cursor: progress; }
+.tfc-spin { animation: tfc26-spin .8s linear infinite; }
+@keyframes tfc26-spin { to { transform: rotate(360deg); } }
+.tfc-registered { margin: 4px clamp(20px, 3vw, 46px) 0; max-width: 640px; animation: tfc26-panel-in .6s cubic-bezier(.22,1,.36,1) backwards; }
+.tfc-registered-tick { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--topic-accent); color: #fff4e2; animation: tfc26-pop .6s cubic-bezier(.34,1.56,.64,1) .1s backwards; }
+@keyframes tfc26-pop { from { transform: scale(.4); opacity: 0; } }
+.tfc-registered h3 { margin: 22px 0 8px; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 900; line-height: .95; letter-spacing: -.05em; }
+.tfc-registered p { font-size: clamp(16px, 1.6vw, 19px); font-weight: 700; opacity: .75; }
+.tfc-registered-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tfc-registered-links a, .tfc-registered-links button { display: inline-flex; align-items: center; padding: 13px 18px; border: 1.5px solid currentColor; border-radius: 100px; color: inherit; font-size: 13px; font-weight: 900; transition: background-color .25s; }
+.tfc-registered-links a:hover, .tfc-registered-links button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.tfc-registered-links a:first-child { border-color: var(--topic-accent); background: var(--topic-accent); color: #fff4e2; }
+
 /* ── Closing declaration ──────────────────────────────────────────────── */
 .tfc-declaration { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: 100svh; margin-top: clamp(12px, 2.4vw, 36px); overflow: hidden; background: #c81d0d; color: #fff4e2; }
 .tfc-declaration::before { content: ""; position: absolute; inset: 0; opacity: .14; background: url('/images/allabouttfc/ripple.webp') center/cover; mix-blend-mode: multiply; }
@@ -135,6 +178,7 @@ html[data-intro] { overflow: hidden; }
 .tfc-declaration-footer a, .tfc-declaration-footer button { padding: 13px 19px; border: 1.5px solid #fff4e2; border-radius: 100px; color: #fff4e2; font-size: 12px; font-weight: 900; transition: transform .25s; }
 .tfc-declaration-footer a { border-color: #f7b92f; background: #f7b92f; color: #1a0a05; }
 .tfc-declaration-footer a:hover, .tfc-declaration-footer button:hover { transform: translateY(-2px); }
+.tfc-declaration-footer a.is-quiet { border-color: #fff4e2; background: transparent; color: #fff4e2; }
 .tfc-credit { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 15px; padding: 0 clamp(24px, 6vw, 100px) 26px; font-size: 11px; font-weight: 700; opacity: .75; }
 
 /* The pointer, on mouse devices. */
@@ -151,6 +195,8 @@ html[data-intro] { overflow: hidden; }
 @keyframes tfc26-intro-out { to { opacity: 0; visibility: hidden; } }
 
 @media (max-width: 760px) {
+  .tfc-form-grid { grid-template-columns: 1fr; }
+  .tfc-submit { width: 100%; }
   .tfc-hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
   .tfc-slide { width: 74vw; }
   .tfc-declaration-footer { flex-direction: column; align-items: start; }
