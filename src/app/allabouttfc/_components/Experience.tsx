@@ -16,15 +16,32 @@ function usePauseOffscreen() {
     const watch = new IntersectionObserver((entries) => {
       for (const entry of entries) entry.target.classList.toggle("is-live", entry.isIntersecting);
     });
-    boxes.forEach((box) => watch.observe(box));
-    return () => watch.disconnect();
+    // Each box rises in once, the first time it comes on screen.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-seen");
+          seen.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    boxes.forEach((box) => {
+      watch.observe(box);
+      if (box.matches(".tfc-topic")) seen.observe(box);
+    });
+    return () => {
+      watch.disconnect();
+      seen.disconnect();
+    };
   }, []);
 }
 
 export default function Experience() {
   usePauseOffscreen();
   return (
-    <div className="tfc-page grain">
+    <div className="tfc-page">
       <Cursor />
       <main>
         <Hero />
