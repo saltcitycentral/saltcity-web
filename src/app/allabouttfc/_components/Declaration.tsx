@@ -6,6 +6,16 @@ import { scrollToElement } from "./scroll";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** Opens the registration box at the top of the topics and goes to it. */
+function openRegister(e: React.MouseEvent) {
+  e.preventDefault();
+  const box = document.getElementById("register");
+  const head = box?.querySelector<HTMLButtonElement>(".tfc-topic-head");
+  if (!box || !head) return;
+  if (head.getAttribute("aria-expanded") !== "true") head.click();
+  scrollToElement(box);
+}
+
 export default function Declaration() {
   const quiet = useReducedMotion();
   const from = (x: string) => (quiet ? false : { x, opacity: 0 });
@@ -30,7 +40,10 @@ export default function Declaration() {
             </strong>
           </p>
           <div>
-            <a href={LINKS.calendar} target="_blank" rel="noreferrer">
+            <a href="#register" onClick={openRegister}>
+              Register now
+            </a>
+            <a href={LINKS.calendar} target="_blank" rel="noreferrer" className="is-quiet">
               Save the dates ↗
             </a>
             <button type="button" onClick={() => scrollToElement("top")}>

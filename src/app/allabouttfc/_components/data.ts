@@ -31,6 +31,22 @@ export const LINKS = {
     "&location=Centre+of+Discipleship%2C+20+Okumagba+Avenue%2C+Warri%2C+Delta+State",
 };
 
+/** Choices on the registration form. */
+export const HEARD_VIA = [
+  "Banner",
+  "Flyer",
+  "Rally",
+  "Church announcement",
+  "WhatsApp",
+  "Instagram",
+  "Facebook",
+  "YouTube",
+  "TikTok",
+  "Friend or family",
+  "Other",
+];
+export const AGE_RANGES = ["Under 18", "18–24", "25–34", "35–44", "45–54", "55+"];
+
 export const PARTNER_ACCOUNT = { bank: "Zenith Bank", name: "SaltCity Church", number: "1015095018" };
 
 export type Design = {
@@ -69,8 +85,19 @@ const art = (id: string, title: string, file: string): Design => ({
 
 export const SECTIONS: Section[] = [
   {
-    id: "about",
+    id: "register",
     no: "01",
+    title: "Register for TFC",
+    kicker: "Free · takes a minute",
+    bg: "#c8f03c",
+    fg: "#12060a",
+    accent: "#12060a",
+    glow: "#fff06a",
+    designs: [],
+  },
+  {
+    id: "about",
+    no: "02",
     title: "About TFC",
     kicker: "What it is",
     bg: "#c81d0d",
@@ -87,7 +114,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "prepare",
-    no: "02",
+    no: "03",
     title: "How to prepare",
     kicker: "Before you come",
     bg: "#f7b92f",
@@ -105,7 +132,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "connect",
-    no: "03",
+    no: "04",
     title: "How to connect",
     kicker: "In the room or online",
     bg: "#1f3cff",
@@ -116,7 +143,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "confessions",
-    no: "04",
+    no: "05",
     title: "TFC confessions",
     kicker: "Say it out loud",
     bg: "#e8540f",
@@ -132,7 +159,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "children",
-    no: "05",
+    no: "06",
     title: "Children care",
     kicker: "Children Faith Convention",
     bg: "#ff8fc8",
@@ -145,7 +172,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "schedule",
-    no: "06",
+    no: "07",
     title: "TFC schedule",
     kicker: "Six days",
     bg: "#0b6e5f",
@@ -156,7 +183,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "kpi",
-    no: "07",
+    no: "08",
     title: "TFC KPI",
     kicker: "What we're believing for",
     bg: "#5b2bd6",
@@ -167,7 +194,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "playlist",
-    no: "08",
+    no: "09",
     title: "TFC playlist",
     kicker: "Songs for the week",
     bg: "#00b3c7",
@@ -178,7 +205,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "partner",
-    no: "09",
+    no: "10",
     title: "Partner",
     kicker: "Sow into the convention",
     bg: "#fff4e2",

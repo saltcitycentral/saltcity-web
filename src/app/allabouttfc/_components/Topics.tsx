@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DesignCard } from "./Design";
+import Register from "./Register";
 import { LINKS, PARTNER_ACCOUNT, SCHEDULE, SECTIONS, type Design, type Section } from "./data";
 import { scrollToElement } from "./scroll";
 
@@ -135,6 +136,7 @@ function Slider({ designs, title }: { designs: Design[]; title: string }) {
 function Details({ section }: { section: Section }) {
   const [day, setDay] = useState(0);
   const [copied, setCopied] = useState(false);
+  if (section.id === "register") return <Register />;
   if (section.id === "connect")
     return (
       <div className="tfc-links">
@@ -232,6 +234,8 @@ const Topic = memo(function Topic({
         {
           background: section.bg,
           color: section.fg,
+          "--topic-fg": section.fg,
+          "--topic-bg": section.bg,
           "--topic-accent": section.accent,
           "--topic-glow": section.glow,
           "--topic-delay": `${index * -2.3}s`,
@@ -367,6 +371,8 @@ export default function Topics() {
     if (!SECTIONS.some((s) => s.id === id)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the hash is only known on the client
     setOpen(id);
+    // Skip its rise-in, so the scroll lands where the box really is.
+    document.getElementById(id)?.setAttribute("data-seen", "");
     const t = setTimeout(() => {
       const el = document.getElementById(id);
       if (el) scrollToElement(el);

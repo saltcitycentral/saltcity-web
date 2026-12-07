@@ -52,8 +52,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/allabouttfc", has: [{ type: "host" as const, value: TFC_HOST }], destination: "/", permanent: true },
+      // The short link to the registration form.
+      { source: "/register", has: [{ type: "host" as const, value: TFC_HOST }], destination: "/#register", permanent: false },
       {
-        source: "/:path((?!_next/|_vercel/|images/|fonts/|favicon\\.ico|icon\\.png|apple-icon\\.png).+)",
+        source: "/:path((?!_next/|_vercel/|images/|fonts/|api/tfc-register|favicon\\.ico|icon\\.png|apple-icon\\.png).+)",
         has: [{ type: "host" as const, value: TFC_HOST }],
         destination: "https://www.saltcitycentral.org/:path",
         permanent: false,
