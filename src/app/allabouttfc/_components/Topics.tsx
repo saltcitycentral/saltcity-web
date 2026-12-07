@@ -319,7 +319,7 @@ export default function Topics() {
         return;
       }
       // Slide everything below up over the panel, then take the panel away.
-      box.classList.add("is-closing");
+      box.setAttribute("data-closing", "");
       const els = below(id);
       for (const el of els) {
         el.style.willChange = "transform";
@@ -328,7 +328,7 @@ export default function Topics() {
       }
       settle(els, CLOSE_MS, () => {
         flushSync(() => setOpen(null));
-        box.classList.remove("is-closing");
+        box.removeAttribute("data-closing");
       });
       return;
     }

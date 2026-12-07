@@ -10,18 +10,20 @@ import Topics from "./Topics";
  * The looping background motion (hero ripple, topic glows) only runs while
  * its box is on screen, so the phone isn't animating what nobody can see.
  */
+// Marked with data- attributes, not classes: React rewrites a box's class
+// when it opens, which would wipe these out.
 function usePauseOffscreen() {
   useEffect(() => {
     const boxes = document.querySelectorAll<HTMLElement>(".tfc-hero, .tfc-topic");
     const watch = new IntersectionObserver((entries) => {
-      for (const entry of entries) entry.target.classList.toggle("is-live", entry.isIntersecting);
+      for (const entry of entries) entry.target.toggleAttribute("data-live", entry.isIntersecting);
     });
     // Each box rises in once, the first time it comes on screen.
     const seen = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-seen");
+          entry.target.setAttribute("data-seen", "");
           seen.unobserve(entry.target);
         }
       },
