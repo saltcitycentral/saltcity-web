@@ -6,11 +6,14 @@
  * "Registrations" tab. A "Summary" tab counts them up.
  *
  * SETUP (once):
- *   1. Create a Google Sheet, e.g. "TFC 2026 Registrations".
- *   2. Extensions -> Apps Script. Delete what's there, paste this file, Save.
+ *   1. Open the script: either from a Google Sheet (Extensions -> Apps
+ *      Script) or on its own at script.google.com. Both work: on its own,
+ *      setup makes a "TFC 2026 Registrations" sheet in your Drive.
+ *   2. Delete what's there, paste this file, Save.
  *   3. Set API_KEY below. It must equal TFC_REGISTER_API_KEY on the website.
  *   4. Pick setup in the function menu and press Run. Allow access when asked.
- *      It makes the Registrations and Summary tabs.
+ *      It makes the Registrations and Summary tabs and prints the sheet's
+ *      link in the Execution log.
  *   5. Deploy -> New deployment -> type: Web app.
  *      Execute as: Me. Who has access: Anyone. Deploy.
  *      Copy the Web app URL (ends in /exec). It goes into
@@ -80,7 +83,7 @@ function doGet() {
 
 /* --------------------------------------------------------------- setup */
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   sheet_();
 
   const sum = ss.getSheetByName(SUMMARY) || ss.insertSheet(SUMMARY);
@@ -120,12 +123,28 @@ function setup() {
   sum.getRange(rows.length - HEARD_VIA.length, 1).setFontWeight("bold");
   sum.setColumnWidth(1, 280);
   sum.setColumnWidth(4, 200);
-  Logger.log("Done. Now Deploy -> New deployment -> Web app.");
+  Logger.log("Done. Your sheet: " + ss.getUrl());
+  Logger.log("Now Deploy -> New deployment -> Web app (or a new version of the existing one).");
 }
 
 /* ------------------------------------------------------------- helpers */
+/**
+ * The registrations spreadsheet: the one this script was opened from, or
+ * (for a script made on its own) one it creates once and remembers.
+ */
+function ss_() {
+  const bound = SpreadsheetApp.getActiveSpreadsheet();
+  if (bound) return bound;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SHEET_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create("TFC 2026 Registrations");
+  props.setProperty("SHEET_ID", ss.getId());
+  return ss;
+}
+
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET, 0);
