@@ -201,7 +201,6 @@ function Details({ section }: { section: Section }) {
       </div>
     );
   if (section.id === "kpi") return <p className="tfc-note">The TFC 2026 targets will be posted here.</p>;
-  if (section.id === "playlist") return <p className="tfc-note">The playlist is coming soon.</p>;
   return null;
 }
 

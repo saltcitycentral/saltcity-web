@@ -201,7 +201,14 @@ export const SECTIONS: Section[] = [
     fg: "#06222a",
     accent: "#fff4e2",
     glow: "#2f6bff",
-    designs: [d("playlist-1", "TFC playlist", ["#ff5fa2", "#5b2bd6"], 1)],
+    designs: [
+      art("playlist-cover", "TFC playlist", "playlist-cover"),
+      art("playlist-day2", "Day 2 playlist", "playlist-day2"),
+      art("playlist-day3", "Day 3 playlist", "playlist-day3"),
+      art("playlist-day4", "Day 4 playlist", "playlist-day4"),
+      art("playlist-day5", "Day 5 playlist", "playlist-day5"),
+      art("playlist-day6", "Day 6 playlist", "playlist-day6"),
+    ],
   },
   {
     id: "partner",
