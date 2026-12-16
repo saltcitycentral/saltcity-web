@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DesignCard } from "./Design";
+import Feedback from "./Feedback";
 import Register from "./Register";
 import { LINKS, PARTNER_ACCOUNT, SCHEDULE, SECTIONS, type Design, type Section } from "./data";
 import { scrollToElement } from "./scroll";
@@ -136,6 +137,7 @@ function Slider({ designs, title }: { designs: Design[]; title: string }) {
 function Details({ section }: { section: Section }) {
   const [day, setDay] = useState(0);
   const [copied, setCopied] = useState(false);
+  if (section.id === "feedback") return <Feedback />;
   if (section.id === "register") return <Register />;
   if (section.id === "connect")
     return (

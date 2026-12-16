@@ -45,6 +45,24 @@ export const HEARD_VIA = [
   "Friend or family",
   "Other",
 ];
+/** Choices on the feedback form. */
+export const FEEDBACK_TYPES = [
+  { title: "Observation", hint: "Something you noticed" },
+  { title: "Suggestion", hint: "An idea to make it better" },
+  { title: "Appreciation", hint: "Something you're thankful for" },
+];
+export const FEEDBACK_ABOUT = [
+  "Worship",
+  "The Word",
+  "Prayer",
+  "Children's church",
+  "Welcome and ushering",
+  "Venue and seating",
+  "Sound and screens",
+  "Livestream",
+  "Food",
+  "Other",
+];
 export const AGE_RANGES = ["Under 18", "18–24", "25–34", "35–44", "45–54", "55+"];
 
 export const PARTNER_ACCOUNT = { bank: "Zenith Bank", name: "SaltCity Church", number: "1015095018" };
@@ -85,8 +103,19 @@ const art = (id: string, title: string, file: string): Design => ({
 
 export const SECTIONS: Section[] = [
   {
-    id: "register",
+    id: "feedback",
     no: "01",
+    title: "Share your feedback",
+    kicker: "Observations · ideas · thanks",
+    bg: "#d9ccff",
+    fg: "#16072e",
+    accent: "#16072e",
+    glow: "#ff9bd2",
+    designs: [],
+  },
+  {
+    id: "register",
+    no: "02",
     title: "Register for TFC",
     kicker: "Free · takes a minute",
     bg: "#c8f03c",
@@ -97,7 +126,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "about",
-    no: "02",
+    no: "03",
     title: "About TFC",
     kicker: "What it is",
     bg: "#c81d0d",
@@ -114,7 +143,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "prepare",
-    no: "03",
+    no: "04",
     title: "How to prepare",
     kicker: "Before you come",
     bg: "#f7b92f",
@@ -132,7 +161,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "connect",
-    no: "04",
+    no: "05",
     title: "How to connect",
     kicker: "In the room or online",
     bg: "#1f3cff",
@@ -143,7 +172,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "confessions",
-    no: "05",
+    no: "06",
     title: "TFC confessions",
     kicker: "Say it out loud",
     bg: "#e8540f",
@@ -159,7 +188,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "children",
-    no: "06",
+    no: "07",
     title: "Children care",
     kicker: "Children Faith Convention",
     bg: "#ff8fc8",
@@ -172,7 +201,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "schedule",
-    no: "07",
+    no: "08",
     title: "TFC schedule",
     kicker: "Six days",
     bg: "#0b6e5f",
@@ -183,7 +212,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "kpi",
-    no: "08",
+    no: "09",
     title: "TFC KPI",
     kicker: "What we're believing for",
     bg: "#5b2bd6",
@@ -194,7 +223,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "playlist",
-    no: "09",
+    no: "10",
     title: "TFC playlist",
     kicker: "Songs for the week",
     bg: "#00b3c7",
@@ -212,7 +241,7 @@ export const SECTIONS: Section[] = [
   },
   {
     id: "partner",
-    no: "10",
+    no: "11",
     title: "Partner",
     kicker: "Sow into the convention",
     bg: "#fff4e2",
