@@ -6,10 +6,10 @@ import { scrollToElement } from "./scroll";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Opens the registration box at the top of the topics and goes to it. */
-function openRegister(e: React.MouseEvent) {
+/** Opens the feedback box at the top of the topics and goes to it. */
+function openFeedback(e: React.MouseEvent) {
   e.preventDefault();
-  const box = document.getElementById("register");
+  const box = document.getElementById("feedback");
   const head = box?.querySelector<HTMLButtonElement>(".tfc-topic-head");
   if (!box || !head) return;
   if (head.getAttribute("aria-expanded") !== "true") head.click();
@@ -40,8 +40,8 @@ export default function Declaration() {
             </strong>
           </p>
           <div>
-            <a href="#register" onClick={openRegister}>
-              Register now
+            <a href="#feedback" onClick={openFeedback}>
+              Share your feedback
             </a>
             <a href={LINKS.calendar} target="_blank" rel="noreferrer" className="is-quiet">
               Save the dates ↗

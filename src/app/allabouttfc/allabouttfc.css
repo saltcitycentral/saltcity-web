@@ -145,6 +145,34 @@ html[data-intro] { overflow: hidden; }
 .tfc-chip input:checked + span svg { display: block; }
 .tfc-chip input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 30%, transparent); }
 .tfc-field[aria-invalid=true] .tfc-chip span { border-color: color-mix(in srgb, #c81d0d 55%, transparent); }
+.tfc-form-intro { margin: 0 0 26px; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); font-weight: 700; line-height: 1.4; opacity: .75; }
+.tfc-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tfc-kind { position: relative; cursor: pointer; }
+.tfc-kind input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tfc-kind span { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 20px; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 20px; background: color-mix(in srgb, currentColor 4%, #fff); transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.tfc-kind b { font-size: clamp(18px, 1.8vw, 22px); font-weight: 900; letter-spacing: -.03em; }
+.tfc-kind small { font-size: 14px; font-weight: 700; opacity: .65; }
+.tfc-kind:hover span { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.tfc-kind:active span { transform: scale(.98); }
+.tfc-kind input:checked + span { border-color: var(--topic-fg); background: var(--topic-fg); color: var(--topic-bg); }
+.tfc-kind input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 30%, transparent); }
+.tfc-field[aria-invalid=true] .tfc-kind span { border-color: color-mix(in srgb, #c81d0d 55%, transparent); }
+.tfc-field textarea { width: 100%; min-height: 150px; padding: 16px 18px; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 16px; background: color-mix(in srgb, currentColor 4%, #fff); color: inherit; font: inherit; font-size: 17px; font-weight: 600; line-height: 1.5; resize: vertical; outline: none; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.tfc-field textarea::placeholder { color: currentColor; opacity: .35; }
+.tfc-field textarea:hover { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.tfc-field textarea:focus { border-color: var(--topic-accent); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 18%, transparent); }
+.tfc-field textarea[aria-invalid=true] { border-color: #c81d0d; }
+.tfc-count { min-height: 0; margin-top: -4px; font-size: 12px; font-weight: 800; opacity: .55; text-align: right; }
+.tfc-count:empty { display: none; }
+.tfc-consent { position: relative; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.tfc-consent input { position: absolute; width: 26px; height: 26px; margin: 0; opacity: 0; cursor: pointer; }
+.tfc-consent > span { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; background: color-mix(in srgb, currentColor 4%, #fff); transition: background-color .2s, border-color .2s; }
+.tfc-consent > span svg { opacity: 0; color: var(--topic-bg); }
+.tfc-consent input:checked + span { border-color: var(--topic-fg); background: var(--topic-fg); }
+.tfc-consent input:checked + span svg { opacity: 1; }
+.tfc-consent input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic-accent) 30%, transparent); }
+.tfc-consent em { padding-top: 2px; font-size: 16px; font-style: normal; font-weight: 800; }
+.tfc-consent small { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; opacity: .6; }
 .tfc-error { margin: 0; color: #c81d0d; font-size: 13px; font-weight: 800; }
 .tfc-form-wait { opacity: .6; }
 .tfc-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -198,6 +226,8 @@ html[data-intro] { overflow: hidden; }
 @media (max-width: 760px) {
   .tfc-form-grid { grid-template-columns: 1fr; }
   .tfc-submit { width: 100%; }
+  .tfc-kinds { grid-template-columns: 1fr; }
+  .tfc-kind span { gap: 2px; padding: 14px 18px; }
   .tfc-hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
   .tfc-slide { width: 74vw; }
   .tfc-declaration-footer { flex-direction: column; align-items: start; }
