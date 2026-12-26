@@ -1,258 +1,129 @@
-"use client";
-
-import Container from "@/components/ui/Container";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
-import { ArrowLeft, ExternalLink, X } from "lucide-react";
-import { useParams } from "next/navigation";
-import { ALBUMS } from "../songsData";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Container from "@/components/ui/Container";
+import HomeMotion from "@/components/home/HomeMotion";
+import NextPage from "@/app/who-we-are/NextPage";
+import ListenLinks from "../ListenLinks";
+import { RELEASES, getRelease, releaseDate, runningTime } from "../songsData";
 
-/** ---------------------------------------
- * SIMPLE PLATFORM ICONS
- * --------------------------------------*/
+type Props = { params: Promise<{ albumId: string }> };
 
-function YouTubeIcon() {
+export function generateStaticParams() {
+  return RELEASES.map((r) => ({ albumId: r.id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = getRelease((await params).albumId);
+  if (!r) return { title: "Songs" };
+  return {
+    title: `${r.title}${r.version ? ` (${r.version})` : ""}`,
+    description: `${r.description} ${r.artist}. Listen on Spotify, Apple Music and YouTube Music.`,
+    openGraph: { images: [r.cover] },
+  };
+}
+
+export default async function ReleasePage({ params }: Props) {
+  const r = getRelease((await params).albumId);
+  if (!r) notFound();
+
+  // The closing link goes on to the next release, round to the first.
+  const at = RELEASES.indexOf(r);
+  const next = RELEASES[(at + 1) % RELEASES.length];
+
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  );
-}
-
-function SpotifyIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-    </svg>
-  );
-}
-
-function AppleMusicIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164c-.517-.093-1.038-.135-1.564-.135-.04 0-.083.005-.124.005H5.988c-.152 0-.303.01-.452.01-.536 0-1.058.06-1.57.18-.47.106-1.028.287-1.438.525-1.11.646-1.85 1.67-2.167 2.98-.184.77-.257 1.56-.257 2.355v11.736c0 .747.058 1.496.232 2.228.303 1.28 1.048 2.29 2.155 3.023.586.387 1.214.605 1.893.725.495.087.98.118 1.474.118h12.02c.593 0 1.181-.04 1.77-.15.68-.124 1.304-.34 1.89-.73 1.11-.733 1.854-1.743 2.168-3.024.174-.732.232-1.48.232-2.228V6.124z" />
-    </svg>
-  );
-}
-
-type PlatformKey = "youtube" | "spotify" | "appleMusic";
-
-interface PlatformData {
-  youtube?: string;
-  spotify?: string;
-  appleMusic?: string;
-}
-
-// Fixed the return type from JSX.Element to React.ReactNode
-function getPlatformItems(platforms: PlatformData | undefined) {
-  const items: Array<{ key: PlatformKey; label: string; icon: React.ReactNode; url: string }> = [];
-
-  if (platforms?.youtube) items.push({ key: "youtube", label: "YouTube", icon: <YouTubeIcon />, url: platforms.youtube });
-  if (platforms?.spotify) items.push({ key: "spotify", label: "Spotify", icon: <SpotifyIcon />, url: platforms.spotify });
-  if (platforms?.appleMusic) items.push({ key: "appleMusic", label: "Apple Music", icon: <AppleMusicIcon />, url: platforms.appleMusic });
-
-  return items;
-}
-
-export default function AlbumDetailPage() {
-  const params = useParams();
-  const albumId = params?.albumId as string;
-
-  const album = useMemo(() => ALBUMS.find((a) => a.id === albumId) ?? null, [albumId]);
-
-  const [openTrackIndex, setOpenTrackIndex] = useState<number | null>(null);
-
-  if (!album) {
-    return (
-      <main className="bg-white min-h-screen">
+    <main data-home>
+      {/* Opening */}
+      <section className="bg-white">
         <Container>
-          <div className="py-20 text-center">
-            <h1 className="text-3xl font-bold text-black mb-4">Album not found</h1>
-            <Link
-              href="/songs"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-black/70 hover:text-black transition"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Songs
-            </Link>
-          </div>
-        </Container>
-      </main>
-    );
-  }
-
-  return (
-    <main className="bg-white">
-      {/* Back Navigation */}
-      <div className="border-b border-black/5 bg-white sticky top-[73px] z-20">
-        <Container>
-          <div className="py-4 flex items-center justify-between">
-            <Link
-              href="/songs"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-black/60 hover:text-black transition"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Songs
+          <div className="pb-16 pt-12 md:pb-24 md:pt-16">
+            <Link href="/songs" className="sc-fade sc-link text-sm" style={{ ["--i" as string]: 0 }}>
+              <span aria-hidden="true">←</span>
+              All songs
             </Link>
 
-            <div className="text-xs font-semibold text-black/40">
-              {album.tracks.length} tracks
-            </div>
-          </div>
-        </Container>
-      </div>
-
-      {/* Album Header */}
-      <section className="py-14 md:py-18 bg-gradient-to-b from-neutral-50 to-white">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[340px_1fr] items-start">
-            <div className="w-full max-w-[340px] mx-auto lg:mx-0">
-              <div className="aspect-square rounded-2xl overflow-hidden shadow-[0_18px_55px_rgba(0,0,0,0.18)]">
-                <Image
-                  src={album.cover}
-                  alt={album.title}
-                  width={340}
-                  height={340}
-                  className="w-full h-full object-cover"
-                  priority
-                />
+            <div className="mt-10 grid items-end gap-10 md:mt-14 md:grid-cols-12 md:gap-16">
+              <div className="md:col-span-5">
+                <div className="sc-fade relative aspect-square overflow-hidden bg-neutral-100" style={{ ["--i" as string]: 1 }}>
+                  <Image src={r.cover} alt={`${r.title} cover`} fill priority sizes="(max-width: 768px) 100vw, 40vw" quality={78} className="object-cover" />
+                </div>
               </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-semibold tracking-widest text-black/40 mb-3">
-                ALBUM
-              </div>
-
-              <h1 className="text-4xl md:text-5xl font-black text-black tracking-tight">
-                {album.title}
-              </h1>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-black/60">
-                <span className="font-semibold text-black/70">SaltCity Worship</span>
-                <span>•</span>
-                <span>{album.year ?? "—"}</span>
-                <span>•</span>
-                <span>{album.tracks.length} tracks</span>
-              </div>
-
-              {album.description ? (
-                <p className="mt-6 text-base text-black/70 leading-relaxed max-w-2xl">
-                  {album.description}
+              <div className="md:col-span-7">
+                <div className="sc-fade text-xs font-bold uppercase tracking-[0.28em] text-black/50" style={{ ["--i" as string]: 1 }}>
+                  {r.kind}
+                  {r.version ? ` · ${r.version}` : ""}
+                </div>
+                <h1 className="mt-5 text-[clamp(2.75rem,8vw,7rem)] font-black leading-[0.9] tracking-tight">
+                  <span className="sc-line" style={{ ["--i" as string]: 1 }}>
+                    <span>{r.title}</span>
+                  </span>
+                </h1>
+                <p className="sc-fade mt-6 text-lg font-bold" style={{ ["--i" as string]: 2 }}>
+                  {r.artist}
                 </p>
-              ) : null}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Tracklist */}
-      <section className="py-14 bg-white">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-end justify-between mb-6">
-              <h2 className="text-2xl md:text-3xl font-black text-black">Tracklist</h2>
-              <div className="text-sm text-black/50">
-                Tap “Listen” only when you need links
+                <p className="sc-fade mt-2 text-xs font-bold uppercase tracking-[0.18em] text-black/45" style={{ ["--i" as string]: 2 }}>
+                  {r.tracks.length > 1 ? `${r.tracks.length} songs · ` : ""}
+                  {runningTime(r.tracks)} · Released {releaseDate(r.released)}
+                </p>
+                <p className="sc-fade mt-7 max-w-[34rem] border-t border-black/10 pt-6 text-lg leading-relaxed text-black/70" style={{ ["--i" as string]: 3 }}>
+                  {r.description}
+                </p>
+                <div className="sc-fade mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ ["--i" as string]: 4 }}>
+                  {r.links.spotify ? (
+                    <a
+                      href={r.links.spotify}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-black/85"
+                    >
+                      Listen on Spotify
+                    </a>
+                  ) : null}
+                  <ListenLinks links={r.links} skip={["spotify"]} />
+                </div>
               </div>
             </div>
-
-            <div className="divide-y divide-black/10 rounded-2xl border border-black/10 overflow-hidden bg-white">
-              {album.tracks.map((track, index) => {
-                const items = getPlatformItems(track.platforms);
-                const isOpen = openTrackIndex === index;
-
-                return (
-                  <div key={`${album.id}-${index}`} className="relative">
-                    <div className="flex items-center gap-4 px-5 py-4 md:px-6 md:py-5">
-                      <div className="w-10 shrink-0 text-sm font-bold text-black/35">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="text-base md:text-lg font-semibold text-black line-clamp-1">
-                          {track.title}
-                        </div>
-                      </div>
-
-                      <div className="shrink-0 flex items-center gap-2">
-                        {items.length === 0 ? (
-                          <div className="text-xs font-semibold text-black/35">
-                            Links soon
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => setOpenTrackIndex(isOpen ? null : index)}
-                            className="inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-xs font-semibold text-black/70 hover:bg-neutral-50 hover:border-black/25 transition"
-                          >
-                            Listen
-                            <span className="text-black/35">({items.length})</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {isOpen && items.length > 0 && (
-                      <div className="px-5 pb-5 md:px-6">
-                        <div className="rounded-xl border border-black/10 bg-neutral-50 p-4">
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="text-xs font-semibold text-black/50">
-                              Choose a platform
-                            </div>
-                            <button
-                              onClick={() => setOpenTrackIndex(null)}
-                              className="inline-flex items-center gap-2 text-xs font-semibold text-black/60 hover:text-black transition"
-                            >
-                              <X className="h-4 w-4" />
-                            </button>
-                          </div>
-
-                          <div className="flex flex-wrap gap-2">
-                            {items.map((p) => (
-                              <a
-                                key={p.key}
-                                href={p.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-full bg-white border border-black/10 px-3 py-2 text-xs font-semibold text-black/70 hover:border-black/25 hover:bg-white transition"
-                              >
-                                <span className="h-4 w-4">{p.icon}</span>
-                                {p.label}
-                                <ExternalLink className="h-3 w-3 opacity-50" />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </Container>
       </section>
 
-      {/* Footer CTA */}
-      <section className="py-16 bg-neutral-50">
+      {/* Songs */}
+      <section className="border-t border-black/10 bg-white">
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-black text-black mb-4">
-              Explore More Music
+          <div className="py-16 md:py-24">
+            <h2 data-reveal className="text-xs font-bold uppercase tracking-[0.28em] text-black/50">
+              {r.tracks.length > 1 ? "The songs" : "The song"}
             </h2>
-            <p className="text-base text-black/60 mb-8">
-              Discover more worship songs and albums
-            </p>
-            <Link
-              href="/songs"
-              className="inline-flex items-center gap-2 rounded-full bg-black px-8 py-4 text-base font-semibold text-white hover:bg-black/90 transition"
-            >
-              View All Songs
-            </Link>
+            <ol className="mt-8 border-t border-black/10">
+              {r.tracks.map((t, i) => (
+                <li
+                  key={t.title}
+                  data-reveal
+                  style={{ ["--d" as string]: Math.min(i, 6) * 40 }}
+                  className="sc-step flex-wrap items-start sm:flex-nowrap sm:items-center"
+                >
+                  <span className="w-8 shrink-0 pt-1 text-xs font-bold tabular-nums tracking-[0.2em] text-black/40 sm:pt-0">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xl font-black leading-snug tracking-tight md:text-2xl">{t.title}</span>
+                    {t.note ? <span className="mt-1 block text-sm text-black/55">{t.note}</span> : null}
+                  </span>
+                  <span className="flex basis-full flex-wrap items-center gap-x-6 gap-y-2 pl-14 sm:basis-auto sm:pl-0">
+                    <span className="w-12 text-sm font-bold tabular-nums text-black/45">{t.length}</span>
+                    <ListenLinks links={t.links} small label={t.title} />
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </section>
+
+      <NextPage label={`Next · ${next.kind}`} title={next.title} href={`/songs/${next.id}`} />
+
+      <HomeMotion />
     </main>
   );
 }

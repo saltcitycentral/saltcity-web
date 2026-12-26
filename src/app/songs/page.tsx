@@ -1,295 +1,225 @@
-// src/app/songs/page.tsx
-
-import Container from "@/components/ui/Container";
-import Link from "next/link";
-import { Music2 } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ALBUMS, SINGLES } from "./songsData";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
+import HomeMotion from "@/components/home/HomeMotion";
+import { ALBUMS, PROFILES, RELEASES, SINGLES, releaseDate, runningTime, type Release } from "./songsData";
+import ListenLinks from "./ListenLinks";
 
-/** ---------------------------------------
- *  PLATFORM ICONS
- *  --------------------------------------*/
+export const metadata: Metadata = {
+  title: "Songs",
+  description: "Albums and singles from SaltWorship, the worship ministry of SaltCity Church. Listen on Spotify, Apple Music and YouTube Music.",
+};
 
-function YouTubeIcon() {
+function meta(r: Release) {
+  const year = r.released.slice(0, 4);
+  return r.tracks.length > 1 ? `${year} · ${r.tracks.length} songs · ${runningTime(r.tracks)}` : `${year} · ${r.tracks[0].length}`;
+}
+
+/** A cover with its title underneath. Albums open their own page; singles are played from here. */
+function ReleaseCard({ r, i }: { r: Release; i: number }) {
+  const isAlbum = r.kind === "Album";
+  const cover = (
+    <div className="relative aspect-square overflow-hidden bg-neutral-100">
+      <Image
+        src={r.cover}
+        alt={`${r.title} cover`}
+        fill
+        sizes="(max-width: 640px) 100vw, 380px"
+        quality={75}
+        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+      />
+    </div>
+  );
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
+    <div>
+      <div data-reveal="shutter" style={{ ["--d" as string]: i * 90 }}>
+        {isAlbum ? (
+          <Link href={`/songs/${r.id}`} aria-label={`${r.title}: see all songs`} className="group block">
+            {cover}
+          </Link>
+        ) : (
+          <a href={r.links.spotify} target="_blank" rel="noopener noreferrer" aria-label={`Play ${r.title} on Spotify`} className="group block">
+            {cover}
+          </a>
+        )}
+      </div>
+      <div data-reveal style={{ ["--d" as string]: i * 90 + 120 }} className="mt-5">
+        <h3 className="text-xl font-black leading-snug tracking-tight md:text-2xl">
+          {r.title}
+          {r.version ? <span className="font-bold text-black/45"> ({r.version})</span> : null}
+        </h3>
+        <p className="mt-1.5 text-base leading-relaxed text-black/65">{r.artist}</p>
+        <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-black/40">{meta(r)}</p>
+        <div className="mt-5">
+          {isAlbum ? (
+            <Link href={`/songs/${r.id}`} className="sc-link text-sm">
+              See all {r.tracks.length} songs
+              <span aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <ListenLinks links={r.links} />
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
-function SpotifyIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-    </svg>
-  );
-}
-
-function AppleMusicIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-      <path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164c-.517-.093-1.038-.135-1.564-.135-.04 0-.083.005-.124.005H5.988c-.152 0-.303.01-.452.01-.536 0-1.058.06-1.57.18-.47.106-1.028.287-1.438.525-1.11.646-1.85 1.67-2.167 2.98-.184.77-.257 1.56-.257 2.355v11.736c0 .747.058 1.496.232 2.228.303 1.28 1.048 2.29 2.155 3.023.586.387 1.214.605 1.893.725.495.087.98.118 1.474.118h12.02c.593 0 1.181-.04 1.77-.15.68-.124 1.304-.34 1.89-.73 1.11-.733 1.854-1.743 2.168-3.024.174-.732.232-1.48.232-2.228V6.124z" />
-    </svg>
-  );
-}
+const SECTIONS = [
+  { title: "Albums", description: "Full recordings from our worship gatherings.", releases: ALBUMS },
+  { title: "Singles", description: "Songs released on their own.", releases: SINGLES },
+];
 
 export default function SongsPage() {
+  const latest = [...RELEASES].sort((a, b) => b.released.localeCompare(a.released))[0];
+
   return (
-    <main className="bg-white">
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-10" />
-
+    <main data-home>
+      {/* Opening */}
+      <section className="bg-white">
         <Container>
-          <div className="relative py-20 md:py-28 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm px-5 py-2.5 mb-6">
-              <Music2 className="h-5 w-5 text-white" />
-              <span className="text-sm font-semibold text-white">SaltWorship</span>
+          <div className="pb-14 pt-16 md:pb-20 md:pt-24">
+            <div className="sc-fade text-xs font-bold uppercase tracking-[0.28em] text-black/50" style={{ ["--i" as string]: 0 }}>
+              SaltWorship
             </div>
-
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight">
-              Our Music
+            <h1 className="mt-5 text-[clamp(3.25rem,12.5vw,11rem)] font-black leading-[0.86] tracking-tight">
+              <span className="sc-line" style={{ ["--i" as string]: 0 }}>
+                <span>Songs</span>
+              </span>
             </h1>
-
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
-              Worship music from our live gatherings. Listen on your favorite platform.
+            <p className="sc-fade mt-8 max-w-[34rem] text-lg leading-relaxed text-black/70 md:text-xl" style={{ ["--i" as string]: 2 }}>
+              Worship from SaltCity Church, recorded in our gatherings. Listen wherever you play music.
             </p>
+            <nav aria-label="SaltWorship on other platforms" className="sc-fade mt-10 flex flex-wrap gap-x-8 gap-y-3" style={{ ["--i" as string]: 3 }}>
+              {PROFILES.map((p) => (
+                <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="sc-link text-sm">
+                  {p.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </Container>
+      </section>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="https://youtube.com/@saltcitycentral"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90 transition shadow-lg"
-              >
-                <span className="h-5 w-5">
-                  <YouTubeIcon />
-                </span>
-                YouTube
-              </a>
-
-              <a
-                href="https://open.spotify.com/user/mysaltcity"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm px-6 py-3 text-sm font-semibold text-white hover:bg-white/25 transition"
-              >
-                <span className="h-5 w-5">
-                  <SpotifyIcon />
-                </span>
-                Spotify
-              </a>
-
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm px-6 py-3 text-sm font-semibold text-white hover:bg-white/25 transition"
-              >
-                <span className="h-5 w-5">
-                  <AppleMusicIcon />
-                </span>
-                Apple Music
-              </a>
+      {/* Newest release */}
+      <section className="bg-black text-white">
+        <Container>
+          <div className="grid items-center gap-12 py-20 md:grid-cols-12 md:gap-16 md:py-28">
+            <div className="md:col-span-5">
+              <div data-reveal="shutter">
+                <Link href={`/songs/${latest.id}`} aria-label={`${latest.title}: see all songs`} className="group block">
+                  <div className="relative aspect-square overflow-hidden bg-neutral-900">
+                    <Image
+                      src={latest.cover}
+                      alt={`${latest.title} cover`}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      quality={78}
+                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </Link>
+              </div>
+            </div>
+            <div className="md:col-span-7">
+              <div data-reveal className="text-xs font-bold uppercase tracking-[0.28em] text-white/55">
+                Latest {latest.kind.toLowerCase()} · {releaseDate(latest.released)}
+              </div>
+              <h2 data-reveal style={{ ["--d" as string]: 60 }} className="mt-5 text-[clamp(2.75rem,7vw,6rem)] font-black leading-[0.92] tracking-tight">
+                {latest.title}
+              </h2>
+              <p data-reveal style={{ ["--d" as string]: 100 }} className="mt-5 text-lg font-bold text-white/85">
+                {latest.version ? `${latest.version} · ` : ""}
+                {latest.artist}
+              </p>
+              <p data-reveal style={{ ["--d" as string]: 140 }} className="mt-5 max-w-[34rem] text-lg leading-relaxed text-white/70">
+                {latest.description}
+              </p>
+              <div data-reveal style={{ ["--d" as string]: 180 }} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                {latest.links.spotify ? (
+                  <a
+                    href={latest.links.spotify}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-white px-8 py-4 text-sm font-bold text-black transition hover:bg-white/90"
+                  >
+                    Listen on Spotify
+                  </a>
+                ) : null}
+                <ListenLinks links={latest.links} skip={["spotify"]} />
+                <Link href={`/songs/${latest.id}`} className="sc-link text-sm text-white">
+                  All {latest.tracks.length} songs
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ALBUMS */}
-      {ALBUMS.length > 0 && (
-        <section className="py-16 md:py-20 bg-white">
+      {SECTIONS.map((s, idx) => (
+        <section key={s.title} id={s.title.toLowerCase()} className="scroll-mt-24 border-t border-black/10 bg-white">
           <Container>
-            <div className="mb-10">
-              <h2 className="text-3xl md:text-4xl font-black text-black tracking-tight">
-                Albums
-              </h2>
-              <p className="mt-2 text-base text-black/60">
-                Full collections from our live worship sessions
-              </p>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {ALBUMS.map((album) => (
-                <Link
-                  key={album.id}
-                  href={`/songs/${album.id}`}
-                  className="group text-left rounded-2xl bg-white border border-black/10 overflow-hidden shadow-[0_14px_40px_rgba(0,0,0,0.10)] hover:shadow-[0_22px_70px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="relative aspect-square bg-neutral-100 overflow-hidden">
-                    <Image
-                      src={album.cover}
-                      alt={album.title}
-                      fill
-                      className="object-cover group-hover:scale-[1.05] transition-transform duration-500"
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      priority={album.id === ALBUMS[0]?.id}
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                    <div className="absolute bottom-0 left-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="text-sm font-semibold text-white drop-shadow-lg mb-2">
-                        {album.tracks.length} tracks
-                      </div>
-                      <div className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-                        <span>View Album</span>
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </div>
-                    </div>
+            <div className="grid gap-10 py-20 md:grid-cols-12 md:gap-16 md:py-28">
+              <div className="md:col-span-4">
+                <div className="md:sticky md:top-32">
+                  <div data-reveal className="text-xs font-bold tabular-nums tracking-[0.2em] text-black/40">
+                    0{idx + 1}
                   </div>
-
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-xl font-bold text-black tracking-tight line-clamp-1 mb-1">
-                          {album.title}
-                        </h3>
-                        <div className="text-sm text-black/60">
-                          {album.year ?? "—"} • {album.tracks.length} songs
-                        </div>
-                      </div>
-
-                      <div className="shrink-0 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-black/70">
-                        Album
-                      </div>
-                    </div>
-
-                    <div className="text-sm text-black/50">
-                      Click to view all tracks
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {/* SINGLES */}
-      {SINGLES.length > 0 && (
-        <section className="py-16 md:py-20 bg-neutral-50">
-          <Container>
-            <div className="mb-10">
-              <h2 className="text-3xl md:text-4xl font-black text-black tracking-tight">
-                Singles
-              </h2>
-              <p className="mt-2 text-base text-black/60">
-                Individual worship songs released separately
-              </p>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {SINGLES.map((single) => (
-                <div
-                  key={single.id}
-                  className="rounded-2xl bg-white border border-black/10 overflow-hidden shadow-[0_14px_40px_rgba(0,0,0,0.10)]"
-                >
-                  <div className="relative aspect-square bg-neutral-100">
-                    <Image
-                      src={single.cover}
-                      alt={single.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                    />
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-xl font-bold text-black tracking-tight line-clamp-1 mb-1">
-                          {single.title}
-                        </h3>
-                        <div className="text-sm text-black/60">
-                          {single.year ?? "—"}
-                        </div>
-                      </div>
-
-                      <div className="shrink-0 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-black/70">
-                        Single
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {single.platforms.youtube && (
-                        <a
-                          href={single.platforms.youtube}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-black/90 transition"
-                        >
-                          <span className="h-3.5 w-3.5"><YouTubeIcon /></span>
-                          YouTube
-                        </a>
-                      )}
-
-                      {single.platforms.spotify && (
-                        <a
-                          href={single.platforms.spotify}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-xs font-semibold text-black/70 hover:bg-neutral-50 transition"
-                        >
-                          <span className="h-3.5 w-3.5"><SpotifyIcon /></span>
-                          Spotify
-                        </a>
-                      )}
-
-                      {single.platforms.appleMusic && (
-                        <a
-                          href={single.platforms.appleMusic}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-xs font-semibold text-black/70 hover:bg-neutral-50 transition"
-                        >
-                          <span className="h-3.5 w-3.5"><AppleMusicIcon /></span>
-                          Apple
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                  <h2 data-reveal style={{ ["--d" as string]: 60 }} className="mt-4 text-[clamp(2.25rem,4.4vw,3.75rem)] font-black leading-[0.95] tracking-tight">
+                    {s.title}
+                  </h2>
+                  <p data-reveal style={{ ["--d" as string]: 120 }} className="mt-5 max-w-[24rem] text-lg leading-relaxed text-black/65">
+                    {s.description}
+                  </p>
                 </div>
-              ))}
+              </div>
+              <div className="md:col-span-8">
+                <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+                  {s.releases.map((r, i) => (
+                    <ReleaseCard key={r.id} r={r} i={i} />
+                  ))}
+                </div>
+              </div>
             </div>
           </Container>
         </section>
-      )}
+      ))}
 
-      {/* CTA */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-neutral-900 to-black">
+      {/* Closing */}
+      <section className="bg-black text-white">
         <Container>
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
-              Stay Connected
+          <div className="py-24 md:py-32">
+            <h2 data-reveal className="max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-black leading-[0.95] tracking-tight">
+              Never Miss a New Song
             </h2>
-            <p className="text-lg text-white/80 mb-10">
-              Subscribe to never miss new worship releases
+            <p data-reveal style={{ ["--d" as string]: 80 }} className="mt-7 max-w-[32rem] text-lg leading-relaxed text-white/75">
+              Follow SaltWorship on your music app, or subscribe on YouTube for videos and live worship.
             </p>
-
-            <div className="flex flex-wrap justify-center gap-4">
+            <div data-reveal style={{ ["--d" as string]: 160 }} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
-                href="https://youtube.com/@saltcitycentral?sub_confirmation=1"
+                href="https://www.youtube.com/@saltworshiptv?sub_confirmation=1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-black hover:bg-white/90 transition shadow-xl"
+                className="rounded-full bg-white px-8 py-4 text-sm font-bold text-black transition hover:bg-white/90"
               >
                 Subscribe on YouTube
               </a>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-white px-8 py-4 text-base font-semibold text-white hover:bg-white/10 transition"
-              >
-                Contact Us
-              </Link>
+              {PROFILES.slice(0, 3).map((p) => (
+                <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="sc-link text-sm text-white">
+                  {p.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
             </div>
           </div>
         </Container>
       </section>
+
+      <HomeMotion />
     </main>
   );
 }
